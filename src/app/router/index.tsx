@@ -1,10 +1,11 @@
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate } from "react-router-dom"
 import { TrackingPage } from "@/features/tracking/pages/TrackingPage"
 import { Landing } from "./Landing"
 import { NotFoundPage } from "@/features/misc/pages/NotFoundPage"
 import { RatePage } from "@/features/rating/pages/RatePage"
 import { ReviewPage } from "@/features/rating/pages/ReviewPage"
 import { TreelinkPage } from "@/features/treelink/pages/TreelinkPage"
+import { TermsPage } from "@/features/legal/pages/TermsPage"
 
 export function AppRoutes() {
   return (
@@ -21,6 +22,8 @@ export function AppRoutes() {
       {/* Moova Treelink: the shop's public trust page for its bio. /s/:slug also takes a shop id (links shared earlier) */}
       <Route path="/shop/:slug/treelink" element={<TreelinkPage />} />
       <Route path="/s/:slug" element={<TreelinkPage />} />
+      <Route path="/terms-and-conditions" element={<TermsPage />} />
+      <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
