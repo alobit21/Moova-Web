@@ -181,11 +181,10 @@ export function Footer() {
               Privacy Policy
             </Link>
             <Link
-              to="/#terms"
-              onClick={(e) => handleNavClick(e, "/#terms")}
+              to="/terms-and-conditions"
               className="hover:text-[#FFFFFF] transition-colors"
             >
-              Terms of Service
+              Terms and Conditions
             </Link>
           </div>
         </div>
