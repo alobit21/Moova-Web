@@ -35,16 +35,16 @@ export function TrackingResult({ result }: { result: TrackingResultType }) {
   return (
     <>
       {/* Standard In-Page Tracking View (Map covers 75% height) */}
-      <div className="relative isolate flex flex-col md:grid md:grid-cols-[380px_1fr] lg:grid-cols-[420px_1fr] w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-2xl min-h-[75vh]">
+      <div className="relative isolate flex flex-col md:grid md:grid-cols-[380px_1fr] lg:grid-cols-[420px_1fr] w-full overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131B2C] shadow-2xl min-h-[75vh]">
         {/* Map Section */}
-        <div className="order-first md:order-last relative h-[65vh] sm:h-[72vh] md:h-full w-full min-h-[440px] md:min-h-[640px] bg-slate-100">
+        <div className="order-first md:order-last relative h-[65vh] sm:h-[72vh] md:h-full w-full min-h-[440px] md:min-h-[640px] bg-slate-100 dark:bg-white/10">
           {/* Full Screen Modal Trigger Button */}
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="absolute top-4 right-4 z-[400] flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-slate-200/80 text-xs font-bold text-slate-800 hover:bg-blue-600 hover:text-white active:scale-95 transition-all cursor-pointer group"
+            className="absolute top-4 right-4 z-[400] flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md shadow-xl border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-blue-600 hover:text-white active:scale-95 transition-all cursor-pointer group"
           >
-            <Maximize2 className="h-4 w-4 text-blue-600 group-hover:text-white transition-colors" />
+            <Maximize2 className="h-4 w-4 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors" />
             <span>Full Screen Map</span>
           </button>
 
@@ -58,7 +58,7 @@ export function TrackingResult({ result }: { result: TrackingResultType }) {
         </div>
 
         {/* Details Panel */}
-        <div className="order-last md:order-first w-full bg-white md:border-r border-slate-100 z-10 shadow-2xl md:shadow-none relative rounded-t-3xl md:rounded-none -mt-6 md:mt-0">
+        <div className="order-last md:order-first w-full bg-white dark:bg-[#131B2C] md:border-r border-slate-100 dark:border-white/10 z-10 shadow-2xl md:shadow-none relative rounded-t-3xl md:rounded-none -mt-6 md:mt-0">
           <div className="md:hidden w-12 h-1.5 bg-slate-300 rounded-full mx-auto mt-2.5 mb-1" />
           <TrackingResultPanel result={result} />
         </div>
@@ -110,26 +110,26 @@ export function TrackingResult({ result }: { result: TrackingResultType }) {
             />
 
             {/* Floating Bottom Card overlay inside Fullscreen Modal */}
-            <div className="absolute bottom-6 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-[500] bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-slate-200/80">
-              <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-100">
+            <div className="absolute bottom-6 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-[500] bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-white/10">
+              <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-100 dark:border-white/10">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-blue-600" />
-                  <span className="text-xs font-bold text-slate-900">
+                  <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                     Arriving in {result.etaMinutes} mins
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-slate-500">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   {result.paymentMethod}
                 </span>
               </div>
 
               <div className="space-y-1.5 text-xs">
-                <div className="flex items-center gap-2 text-slate-700">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                  <MapPin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300 shrink-0" />
                   <span className="truncate font-semibold">{result.pickup.address}</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-700">
-                  <Navigation className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                  <Navigation className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                   <span className="truncate font-semibold">{result.dropoff.address}</span>
                 </div>
               </div>

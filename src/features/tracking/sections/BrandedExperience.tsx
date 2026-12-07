@@ -13,7 +13,7 @@ const FEATURES = [
 
 export function BrandedExperience() {
   return (
-    <section className="bg-[#FAFCFF] py-16 sm:py-24 lg:py-32">
+    <section className="bg-[#FAFCFF] dark:bg-[#0F1727] py-16 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left Column: Headline & Feature List - AOS fade-right */}
@@ -23,9 +23,9 @@ export function BrandedExperience() {
               text="Delight customers with real-time tracking"
               delay={0}
               staggerDelay={50}
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-slate-900 tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-slate-900 dark:text-slate-100 tracking-tight"
             />
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-500 font-normal">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-500 dark:text-slate-400 font-normal">
               Give customers full visibility into their order with a live tracking
               link shared via SMS. They&apos;ll always know exactly when to expect
               delivery.
@@ -35,7 +35,7 @@ export function BrandedExperience() {
               {FEATURES.map(({ icon: Icon, label }, index) => (
                 <AOSReveal key={label} animation="fade-up" delay={150 + index * 60} as="li" className="flex items-center gap-3.5">
                   <Icon className="h-5 w-5 shrink-0 text-emerald-500" strokeWidth={2} />
-                  <span className="text-sm sm:text-base font-semibold text-slate-800">
+                  <span className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100">
                     {benefitFormatter(label)}
                   </span>
                 </AOSReveal>
@@ -47,7 +47,7 @@ export function BrandedExperience() {
           <AOSReveal
             animation="zoom-in"
             delay={150}
-            className="flex items-end justify-center rounded-[32px] bg-slate-50/70 pt-8 sm:pt-12 lg:pt-16 overflow-hidden min-h-[400px] lg:min-h-[500px]"
+            className="flex items-end justify-center rounded-[32px] bg-slate-50/70 dark:bg-[#0F1727]/70 pt-8 sm:pt-12 lg:pt-16 overflow-hidden min-h-[400px] lg:min-h-[500px]"
           >
             <div className="relative flex items-end justify-center w-full px-4 sm:px-8 lg:px-12 pb-0">
               {/* Center Phone */}

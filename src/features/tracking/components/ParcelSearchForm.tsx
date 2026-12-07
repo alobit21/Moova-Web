@@ -46,7 +46,7 @@ export function ParcelSearchForm({ onSearch, initialValue = "", isLoading = fals
           disabled={isLoading}
           aria-label="Parcel tracking number"
           aria-invalid={Boolean(error)}
-          className="h-12 sm:h-14 rounded-xl border-slate-200 bg-slate-50/80 px-4 text-sm sm:text-base font-medium text-foreground placeholder:text-muted-foreground focus-visible:bg-white focus-visible:border-blue-600 focus-visible:ring-blue-500/20 disabled:opacity-75"
+          className="h-12 sm:h-14 rounded-xl border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0F1727]/80 px-4 text-sm sm:text-base font-medium text-foreground placeholder:text-muted-foreground focus-visible:bg-white dark:focus-visible:bg-[#131B2C] focus-visible:border-blue-600 focus-visible:ring-blue-500/20 disabled:opacity-75"
         />
         {error ? (
           <p role="alert" className="mt-1 text-xs text-destructive font-medium">

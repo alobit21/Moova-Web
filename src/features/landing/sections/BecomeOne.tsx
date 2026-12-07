@@ -211,25 +211,25 @@ import { AOSReveal, TextReveal, GradientText } from "@/components/animation/AOSR
 
 export function BecomeOne() {
   return (
-    <section id="customers" className="relative overflow-hidden bg-[#F5F9FF] py-14 sm:py-24 lg:py-32">
+    <section id="customers" className="relative overflow-hidden bg-[#F5F9FF] dark:bg-[#0F1727] py-14 sm:py-24 lg:py-32">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center lg:px-12">
         <TextReveal
           as="h2"
           text="Become One of Those Seeking to Turn First-Time"
           delay={0}
           staggerDelay={40}
-          className="text-2xl xs:text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold font-[Instrument_Sans] leading-tight text-[#191B1F] md:whitespace-nowrap"
+          className="text-2xl xs:text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold font-[Instrument_Sans] leading-tight text-[#191B1F] dark:text-slate-100 md:whitespace-nowrap"
         />
         <div className="mt-1 text-2xl xs:text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold leading-tight">
           <GradientText
-            gradient="from-[#1F3B89] via-[#3B82F6] to-[#1F3B89]"
+            gradient="from-[#1F3B89] via-[#3B82F6] to-[#1F3B89] dark:from-[#8FAEF7] dark:via-[#3B82F6] dark:to-[#8FAEF7]"
             className="font-[Instrument_Sans] italic inline-block"
           >
             Into Loyal Customers
           </GradientText>
         </div>
         <AOSReveal animation="fade-up" delay={150}>
-          <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#5E656E]">
+          <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#5E656E] dark:text-slate-400">
             Join hundreds of merchants already building lasting customer
             relationships through optimized logistics.
           </p>

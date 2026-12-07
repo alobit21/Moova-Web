@@ -8,7 +8,7 @@ import { AOSReveal, TextReveal, GradientText } from "@/components/animation/AOSR
 
 export function BuiltForGrowingBusinesses() {
   return (
-    <section className="bg-white py-14 sm:py-24">
+    <section className="bg-white dark:bg-[#131B2C] py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
@@ -17,13 +17,13 @@ export function BuiltForGrowingBusinesses() {
             text="Built For Growing Online Businesses"
             delay={0}
             staggerDelay={50}
-            className="text-3xl sm:text-4xl lg:text-5xl font-semibold  text-[#2648A6] tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold  text-[#2648A6] dark:text-[#8FAEF7] tracking-tight"
           />
           <AOSReveal animation="fade-up" delay={150}>
-            <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-[#5E656E] font-regular ">
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-[#5E656E] dark:text-slate-400 font-regular ">
               From creating delivery orders and assigning riders to tracking
               performance and keeping customers informed,{" "}
-              <GradientText gradient="from-blue-900 via-blue-600 to-blue-900" className="font-semibold">
+              <GradientText gradient="from-blue-900 via-blue-600 to-blue-900 dark:from-blue-300 dark:via-blue-400 dark:to-blue-300" className="font-semibold">
                 Moova
               </GradientText>{" "}
               gives your business every tool needed to deliver with confidence.

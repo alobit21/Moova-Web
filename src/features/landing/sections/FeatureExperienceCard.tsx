@@ -26,11 +26,11 @@ export function FeatureExperienceCard() {
             className="w-[75%] max-w-[280px] sm:max-w-[320px] translate-y-4 rounded-t-[32px] overflow-hidden"
           />
 
-          <Card className="absolute -right-4 sm:-right-12 top-32 sm:top-[45%] gap-3 rounded-[12px] border-0 p-0 shadow-lg bg-white/95 backdrop-blur-xs">
+          <Card className="absolute -right-4 sm:-right-12 top-32 sm:top-[45%] gap-3 rounded-[12px] border-0 p-0 shadow-lg bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-xs">
             <CardContent className="flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:px-3 sm:py-2">
-              <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100">
+              <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-400/15">
                 <svg
-                  className="h-4 w-4 text-indigo-600"
+                  className="h-4 w-4 text-indigo-600 dark:text-indigo-400"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -40,7 +40,7 @@ export function FeatureExperienceCard() {
                 </svg>
               </div>
               <div>
-                <p className="text-[10px] sm:text-xs text-[#5E656E]">Live Now</p>
+                <p className="text-[10px] sm:text-xs text-[#5E656E] dark:text-slate-400">Live Now</p>
                 <p className="text-xs sm:text-sm font-semibold text-foreground">
                   Tracking Active
                 </p>
