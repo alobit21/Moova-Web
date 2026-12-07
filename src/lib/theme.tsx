@@ -5,14 +5,20 @@ export type Theme = "dark" | "light"
 
 const STORAGE_KEY = "moova-theme"
 
-/** Pages that have a dark design. Every other page (Treelink, review, rate, terms, 404) stays light. */
-export const isThemablePath = (pathname: string) => /^\/(track(ing)?(\/.*)?)?$/.test(pathname)
+/** Pages that have a dark design. Every other page (Treelink, review, rate, 404) stays light. */
+export const isThemablePath = (pathname: string) =>
+  /^\/(track(ing)?(\/.*)?|terms-and-conditions\/?)?$/.test(pathname)
 
-function readStored(): Theme {
+/** What a visitor sees until they pick one: the home page opens light, the other pages dark. */
+export const defaultTheme = (pathname: string): Theme => (pathname === "/" ? "light" : "dark")
+
+/** The visitor's own pick, or null while they have not chosen. */
+function readChoice(): Theme | null {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark"
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return stored === "dark" || stored === "light" ? stored : null
   } catch {
-    return "dark"
+    return null
   }
 }
 
@@ -24,9 +30,9 @@ const ThemeContext = createContext<{ theme: Theme; toggle: () => void; themable:
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
-  const [theme, setTheme] = useState<Theme>(readStored)
+  const [choice, setChoice] = useState<Theme | null>(readChoice)
   const themable = isThemablePath(pathname)
-  const effective: Theme = themable ? theme : "light"
+  const effective: Theme = themable ? (choice ?? defaultTheme(pathname)) : "light"
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", effective === "dark")
@@ -34,20 +40,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
-      theme,
+      theme: effective,
       themable,
-      toggle: () =>
-        setTheme((current) => {
-          const next: Theme = current === "dark" ? "light" : "dark"
-          try {
-            localStorage.setItem(STORAGE_KEY, next)
-          } catch {
-            // private mode: the choice just lasts until the page is closed
-          }
-          return next
-        }),
+      toggle: () => {
+        const next: Theme = effective === "dark" ? "light" : "dark"
+        setChoice(next)
+        try {
+          localStorage.setItem(STORAGE_KEY, next)
+        } catch {
+          // private mode: the choice just lasts until the page is closed
+        }
+      },
     }),
-    [theme, themable]
+    [effective, themable]
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
