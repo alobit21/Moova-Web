@@ -385,18 +385,18 @@ export function TrackingPage() {
         title={searchNumber ? `Moova | Track ${searchNumber}` : "Moova | Parcel Tracking"}
         description="Track your Moova parcel delivery in real-time."
       />
-      <main className="bg-slate-50 min-h-screen">
+      <main className="bg-slate-50 dark:bg-[#0F1727] min-h-screen">
         <section className="relative overflow-x-hidden pb-16 pt-20 sm:pt-24 lg:pt-28">
           <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
             {/* Header & Search Bar Bar */}
             <div className={`transition-all duration-300 ${result ? "mb-6" : "mb-10"}`}>
               {!result ? (
-                <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm mb-8">
+                <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6 bg-white dark:bg-[#131B2C] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm mb-8">
                   <div className="max-w-xl w-full">
                     <h1 className="text-3xl font-extrabold text-foreground sm:text-4xl tracking-tight">
                       Parcel tracking
                     </h1>
-                    <p className="mt-2 text-sm sm:text-base text-slate-500">
+                    <p className="mt-2 text-sm sm:text-base text-slate-500 dark:text-slate-400">
                       Enter the parcel tracking number starting with &apos;MOV-&apos;.
                     </p>
                     <div className="mt-4">
@@ -404,7 +404,7 @@ export function TrackingPage() {
                     </div>
 
                     {searchError && (
-                      <div className="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200/80 text-xs sm:text-sm text-rose-700 font-medium">
+                      <div className="mt-4 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-400/15 border border-rose-200/80 dark:border-rose-400/20 text-xs sm:text-sm text-rose-700 dark:text-rose-300 font-medium">
                         {searchError}
                       </div>
                     )}
@@ -414,18 +414,18 @@ export function TrackingPage() {
                     <img
                       src={trackingIllustration}
                       alt="Parcel tracking illustration"
-                      className="w-36 sm:w-48 lg:w-56 h-auto object-contain"
+                      className="w-36 sm:w-48 lg:w-56 h-auto object-contain dark:rounded-2xl"
                     />
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#131B2C] p-4 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm">
                   <div>
-                    <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+                    <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                       Live Delivery Tracking
                     </h1>
-                    <p className="text-xs text-slate-500 font-medium">
-                      Tracking ID: <span className="font-semibold text-slate-800">{searchNumber}</span>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      Tracking ID: <span className="font-semibold text-slate-800 dark:text-slate-100">{searchNumber}</span>
                     </p>
                   </div>
                   <div className="w-full sm:max-w-md">
@@ -437,7 +437,7 @@ export function TrackingPage() {
 
             {/* Standalone Loader when searching without prior result */}
             {isSearching && !result && (
-              <div className="bg-white p-12 rounded-3xl border border-slate-200/80 shadow-sm mb-16 flex justify-center">
+              <div className="bg-white dark:bg-[#131B2C] p-12 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm mb-16 flex justify-center">
                 <Loader
                   show={isSearching}
                   size="lg"

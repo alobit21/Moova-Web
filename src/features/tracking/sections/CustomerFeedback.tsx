@@ -10,7 +10,7 @@ const BENEFITS = [
 
 export function CustomerFeedback() {
   return (
-    <section className="bg-slate-50/60 py-14 sm:py-24 lg:py-32">
+    <section className="bg-slate-50/60 dark:bg-[#0F1727]/60 py-14 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
           <AOSReveal animation="fade-right" delay={0} className="flex justify-center order-first">
@@ -29,7 +29,7 @@ export function CustomerFeedback() {
               staggerDelay={50}
               className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-foreground tracking-tight"
             />
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg leading-relaxed text-[#5E656E]">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg leading-relaxed text-[#5E656E] dark:text-slate-400">
               Gather ratings and comments immediately after delivery to strengthen
               relationships with real-time customer data.
             </p>
