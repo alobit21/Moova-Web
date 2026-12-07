@@ -89,7 +89,7 @@ export function TrackingMap({
 
   if (loadError) {
     return (
-      <div className="h-full w-full bg-slate-100 flex items-center justify-center p-4 text-center text-slate-500 font-medium">
+      <div className="h-full w-full bg-slate-100 dark:bg-white/10 flex items-center justify-center p-4 text-center text-slate-500 dark:text-slate-400 font-medium">
         Error loading Google Maps. Please check your API key permissions.
       </div>
     )
@@ -97,7 +97,7 @@ export function TrackingMap({
 
   if (!isLoaded) {
     return (
-      <div className="h-full w-full bg-slate-100 flex items-center justify-center font-medium text-slate-500">
+      <div className="h-full w-full bg-slate-100 dark:bg-white/10 flex items-center justify-center font-medium text-slate-500 dark:text-slate-400">
         Loading Google Maps...
       </div>
     )

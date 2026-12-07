@@ -50,20 +50,20 @@ function StarRating() {
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="bg-slate-50 py-16 sm:py-24">
+    <section id="testimonials" className="bg-slate-50 dark:bg-[#0F1727] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 text-center">
         <TextReveal
           as="h2"
           text="29K+ Happy Customers in Tanzania"
           delay={0}
           staggerDelay={60}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1F3B89] tracking-tight"
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1F3B89] dark:text-[#9DB6F8] tracking-tight"
         />
         <AOSReveal animation="fade-up" delay={150}>
-          <p className="mt-4 sm:mt-6 text-base sm:text-lg font-semibold text-[#1F3B89]">
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg font-semibold text-[#1F3B89] dark:text-[#9DB6F8]">
             400+ Deliveries Completed • 150+ Online Businesses
           </p>
-          <p className="mt-2 sm:mt-3 text-sm sm:text-base font-regular text-[#5E656E]">
+          <p className="mt-2 sm:mt-3 text-sm sm:text-base font-regular text-[#5E656E] dark:text-slate-400">
             Real Deliveries. Real Results. Real Stories.
           </p>
         </AOSReveal>
@@ -79,7 +79,7 @@ export function Testimonials() {
                 className={`transition-all duration-300 rounded-2xl ${
                   t.featured
                     ? "border-0 bg-[#2648A6] py-8 sm:py-10 shadow-xl lg:scale-105 text-white"
-                    : "bg-white py-8 sm:py-10 shadow-sm border-slate-100"
+                    : "bg-white dark:bg-[#131B2C] py-8 sm:py-10 shadow-sm border-slate-100 dark:border-white/10"
                 }`}
               >
                 <CardContent className="px-5 sm:px-8">
@@ -87,7 +87,7 @@ export function Testimonials() {
 
                   <p
                     className={`mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed ${
-                      t.featured ? "text-white" : "text-slate-800"
+                      t.featured ? "text-white" : "text-slate-800 dark:text-slate-100"
                     }`}
                   >
                     "{t.quote}"
@@ -102,14 +102,14 @@ export function Testimonials() {
                       <StarRating />
                       <p
                         className={`text-xs sm:text-sm font-semibold mt-0.5 ${
-                          t.featured ? "text-white" : "text-slate-900"
+                          t.featured ? "text-white" : "text-slate-900 dark:text-slate-100"
                         }`}
                       >
                         {t.role}
                       </p>
                       <p
                         className={`text-xs sm:text-sm ${
-                          t.featured ? "text-white/80" : "text-slate-600"
+                          t.featured ? "text-white/80" : "text-slate-600 dark:text-slate-400"
                         }`}
                       >
                         {t.name}

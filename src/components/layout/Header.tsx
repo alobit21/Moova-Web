@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { WHATSAPP_LINK } from "@/api"
+import { ThemeToggle } from "@/components/layout/ThemeToggle"
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -95,7 +96,7 @@ export function Header() {
           ? isScrolled
             ? "bg-[#1c3b7a]/90 backdrop-blur-md border-b border-white/10 shadow-lg text-white"
             : "bg-transparent text-white border-b border-transparent"
-          : "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm text-slate-900"
+          : "bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 shadow-sm text-slate-900 dark:text-slate-100"
       )}
     >
       <div
@@ -131,7 +132,7 @@ export function Header() {
             className={cn(
               "truncate font-bold tracking-tight",
               "text-lg sm:text-xl lg:text-2xl",
-              isHome ? "text-white" : "text-slate-900"
+              isHome ? "text-white" : "text-slate-900 dark:text-slate-100"
             )}
           >
             Moova
@@ -155,8 +156,8 @@ export function Header() {
                       ? "font-bold text-white"
                       : "font-medium text-white/80 hover:text-white"
                     : isActive
-                      ? "font-bold text-blue-600"
-                      : "font-medium text-slate-600 hover:text-blue-600"
+                      ? "font-bold text-blue-600 dark:text-blue-400"
+                      : "font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
                 )}
               >
                 {link.label}
@@ -167,6 +168,14 @@ export function Header() {
 
         {/* RIGHT SIDE */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <ThemeToggle
+            className={
+              isHome
+                ? "text-white hover:bg-white/10 hover:text-white"
+                : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
+            }
+          />
+
           {/* DESKTOP CTA */}
           <Button
             variant="ghost"
@@ -213,7 +222,7 @@ export function Header() {
                     "rounded-full",
                     isHome
                       ? "text-white hover:bg-white/10"
-                      : "text-slate-700 hover:bg-slate-100"
+                      : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"
                   )}
                 >
                   <Menu className="h-5 w-5" />
@@ -238,8 +247,8 @@ export function Header() {
                       "px-3 py-2.5",
                       "text-sm font-medium",
                       isActive
-                        ? "bg-blue-50 font-bold text-blue-600"
-                        : "text-slate-700 hover:bg-slate-50"
+                        ? "bg-blue-50 dark:bg-white/10 font-bold text-blue-600 dark:text-blue-400"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#0F1727]"
                     )}
                     render={
                       <Link

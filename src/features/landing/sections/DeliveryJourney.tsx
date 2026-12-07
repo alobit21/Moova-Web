@@ -38,9 +38,9 @@ type StepDef = {
 
 function OrderInboxPanel() {
   const orders = [
-    { initials: "AK", name: "Amara Kimsey", items: "1x Artisan Ceramic Mug, 2x Woven R...", status: "Ready to Ship", statusClass: "bg-emerald-100 text-emerald-500" },
-    { initials: "NO", name: "Ngozi Okeke", items: "1x Seashore Bedding Set (Queen)", status: "New Order", statusClass: "bg-amber-100 text-amber-700", highlight: true },
-    { initials: "DL", name: "Daniel Lawson", items: "2x Twins Espresso Cups", status: "Pending", statusClass: "bg-slate-100 text-slate-600" },
+    { initials: "AK", name: "Amara Kimsey", items: "1x Artisan Ceramic Mug, 2x Woven R...", status: "Ready to Ship", statusClass: "bg-emerald-100 dark:bg-emerald-400/15 text-emerald-500" },
+    { initials: "NO", name: "Ngozi Okeke", items: "1x Seashore Bedding Set (Queen)", status: "New Order", statusClass: "bg-amber-100 dark:bg-amber-400/15 text-amber-700 dark:text-amber-300", highlight: true },
+    { initials: "DL", name: "Daniel Lawson", items: "2x Twins Espresso Cups", status: "Pending", statusClass: "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400" },
   ]
   return (
     <Card className="w-full max-w-md border-0 shadow-xl">
@@ -54,9 +54,9 @@ function OrderInboxPanel() {
           {orders.map((o) => (
             <div
               key={o.name}
-              className={`flex items-center gap-3 py-3 ${o.highlight ? "rounded-lg border border-amber-300 bg-amber-50 px-3" : ""}`}
+              className={`flex items-center gap-3 py-3 ${o.highlight ? "rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-400/15 px-3" : ""}`}
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-slate-900">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-400/15 text-xs font-bold text-slate-900 dark:text-slate-100">
                 {o.initials}
               </div>
               <div className="min-w-0 flex-1">
@@ -83,7 +83,7 @@ function CreateDeliveryPanel() {
       <CardContent className="p-6">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-bold text-foreground">Create Delivery</h3>
-          <Badge variant="secondary" className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 border-0">
+          <Badge variant="secondary" className="rounded-full bg-amber-100 dark:bg-amber-400/15 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 border-0">
             DRAFT
           </Badge>
         </div>
@@ -98,7 +98,7 @@ function CreateDeliveryPanel() {
           </div>
           <div>
             <p className="text-xs font-semiboldtext-[#5E656E]">Package Specifications</p>
-            <div className="mt-1 flex items-center justify-between rounded-md border border-border bg-emerald-100 px-3 py-2 text-sm">
+            <div className="mt-1 flex items-center justify-between rounded-md border border-border bg-emerald-100 dark:bg-emerald-400/15 px-3 py-2 text-sm">
               <span className="font-medium text-foreground">media.png</span>
               <span className="text-muted-foreground">84.8 KB</span>
             </div>
@@ -116,7 +116,7 @@ function TrackDeliveryPanel() {
   return (
     <Card className="w-full max-w-md overflow-hidden border-0 shadow-xl">
       <CardContent className="p-0">
-        <div className="relative h-56 bg-teal-100">
+        <div className="relative h-56 bg-teal-100 dark:bg-teal-400/15">
           <svg viewBox="0 0 300 220" className="h-full w-full">
             <path
               d="M40 30 C 60 80, 120 60, 140 120 S 220 160, 250 190"
@@ -127,13 +127,13 @@ function TrackDeliveryPanel() {
             />
             <circle cx="40" cy="30" r="6" fill="#0F172A" />
           </svg>
-          <div className="absolute left-[44%] top-[48%] flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-md">
-            <Truck className="h-4 w-4 text-slate-900" />
+          <div className="absolute left-[44%] top-[48%] flex h-9 w-9 items-center justify-center rounded-full bg-white dark:bg-[#131B2C] shadow-md">
+            <Truck className="h-4 w-4 text-slate-900 dark:text-slate-100" />
           </div>
         </div>
         <div className="flex items-center gap-3 p-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100">
-            <Package className="h-4 w-4 text-slate-900" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-400/15">
+            <Package className="h-4 w-4 text-slate-900 dark:text-slate-100" />
           </div>
           <div className="flex-1">
             <p className="text-xstext-[#5E656E]">Order #28492</p>
@@ -161,7 +161,7 @@ function AssignRiderPanel() {
           {riders.map((r) => (
             <div
               key={r.name}
-              className={`flex items-center gap-3 rounded-xl border p-3 ${r.selected ? "border-emerald-500 bg-emerald-100" : "border-border"
+              className={`flex items-center gap-3 rounded-xl border p-3 ${r.selected ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-400/15" : "border-border"
                 }`}
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-[#FFFFFF]">
@@ -224,14 +224,14 @@ function ReceiveConfirmationPanel() {
   return (
     <Card className="w-full max-w-md border-0 shadow-xl">
       <CardContent className="p-6 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-400/15">
           <CheckCircle2 className="h-7 w-7 text-emerald-500" />
         </div>
         <h3 className="mt-4 text-lg font-bold text-foreground">Order Confirmed!</h3>
         <p className="mt-1 text-smtext-[#5E656E]">
           Order #MOV-20260414-WGDF has been received
         </p>
-        <div className="mt-4 rounded-xl bg-slate-50 p-4 text-left text-sm">
+        <div className="mt-4 rounded-xl bg-slate-50 dark:bg-[#0F1727] p-4 text-left text-sm">
           <div className="flex justify-between py-1">
             <span className="text-muted-foreground">Item</span>
             <span className="font-semibold text-foreground">Artisan Coffee Blend</span>
@@ -258,7 +258,7 @@ function ReceiveConfidencePanel() {
           <PackageCheck className="h-5 w-5 text-emerald-500" />
           <h3 className="text-lg font-bold text-foreground">Delivered Successfully</h3>
         </div>
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-500 bg-emerald-100 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-500 bg-emerald-100 dark:bg-emerald-400/15 p-3">
           <Camera className="h-8 w-8 shrink-0 text-emerald-500" />
           <div>
             <p className="text-sm font-semibold text-foreground">Photo proof attached</p>
@@ -283,7 +283,7 @@ function ProductOrderPanel() {
     <Card className="w-full max-w-md border-0 shadow-xl">
       <CardContent className="p-6">
         <h3 className="text-lg font-bold text-foreground">Place Your Order</h3>
-        <div className="mt-4 rounded-xl bg-teal-100 p-4">
+        <div className="mt-4 rounded-xl bg-teal-100 dark:bg-teal-400/15 p-4">
           <p className="text-xs font-semibold text-teal-500">01 / The First Click</p>
           <div className="mt-3 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-900 text-[#FFFFFF]">
@@ -291,7 +291,7 @@ function ProductOrderPanel() {
             </div>
             <div>
               <p className="text-sm font-bold text-foreground">Artisan Coffee Blend</p>
-              <p className="text-sm font-semibold text-slate-900"> Tzs 50,000.</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100"> Tzs 50,000.</p>
             </div>
           </div>
           <Button className="mt-4 w-full bg-emerald-500 text-[#FFFFFF] hover:bg-emerald-600">Place First Order</Button>
@@ -306,7 +306,7 @@ function RiderProfilePanel() {
     <Card className="w-full max-w-md border-0 shadow-xl">
       <CardContent className="p-6">
         <h3 className="text-lg font-bold text-foreground">Live Assignment Details</h3>
-        <div className="mt-4 rounded-xl bg-teal-100 p-5 text-center">
+        <div className="mt-4 rounded-xl bg-teal-100 dark:bg-teal-400/15 p-5 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-900 text-[#FFFFFF]">
             <User className="h-7 w-7" />
           </div>
@@ -334,7 +334,7 @@ function LiveTrackingPanel() {
     <Card className="w-full max-w-md overflow-hidden border-0 shadow-xl">
       <CardContent className="p-6">
         <h3 className="text-lg font-bold text-foreground">Track in Real Time</h3>
-        <div className="relative mt-4 h-48 rounded-xl bg-teal-100">
+        <div className="relative mt-4 h-48 rounded-xl bg-teal-100 dark:bg-teal-400/15">
           <svg viewBox="0 0 300 190" className="h-full w-full">
             <path
               d="M40 20 C 60 70, 110 50, 130 110 S 200 140, 240 170"
@@ -345,11 +345,11 @@ function LiveTrackingPanel() {
             />
             <circle cx="40" cy="20" r="6" fill="#0F172A" />
           </svg>
-          <div className="absolute left-[38%] top-[52%] flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-md">
-            <Navigation className="h-4 w-4 text-slate-900" />
+          <div className="absolute left-[38%] top-[52%] flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-[#131B2C] shadow-md">
+            <Navigation className="h-4 w-4 text-slate-900 dark:text-slate-100" />
           </div>
         </div>
-        <div className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-100 px-3 py-2">
+        <div className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-100 dark:bg-emerald-400/15 px-3 py-2">
           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
           <span className="text-sm font-semibold text-emerald-500">Delivery safely</span>
         </div>
@@ -458,7 +458,7 @@ export function DeliveryJourney() {
   }, [tab, activeStep, steps.length])
 
   return (
-    <section id="how-it-works" className="bg-[#F8FAFC] py-16 sm:py-24 lg:py-32">
+    <section id="how-it-works" className="bg-[#F8FAFC] dark:bg-[#0F1727] py-16 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-2xl text-center">
           <TextReveal
@@ -474,7 +474,7 @@ export function DeliveryJourney() {
             </GradientText>
           </div>
           <AOSReveal animation="fade-up" delay={150}>
-            <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-base sm:text-lg font-normal leading-relaxed text-[#5E656E] ">
+            <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-base sm:text-lg font-normal leading-relaxed text-[#5E656E] dark:text-slate-400 ">
               Moova handles everything from the moment an order is placed to the second it arrives
               at the door — so merchants can focus on selling, and customers always know exactly
               where their order is.
@@ -484,7 +484,7 @@ export function DeliveryJourney() {
 
         <AOSReveal animation="fade-up" delay={200} className="mx-auto mt-8 sm:mt-10 w-fit">
           <Tabs value={tab} onValueChange={(val) => setTab(val as "shop" | "buyer")}>
-            <TabsList className="h-auto rounded-full bg-slate-100 p-1 sm:p-1.5 gap-0">
+            <TabsList className="h-auto rounded-full bg-slate-100 dark:bg-white/10 p-1 sm:p-1.5 gap-0">
               <TabsTrigger
                 value="shop"
                 className="rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold transition-colors data-[state=active]:bg-teal-500 data-[state=active]:text-[#FFFFFF] data-[state=active]:shadow-smtext-[#5E656E] hover:text-foreground border-0"
@@ -512,9 +512,9 @@ export function DeliveryJourney() {
                     <button
                       onClick={() => setActiveStep(index)}
                       className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors cursor-pointer ${isActive
-                        ? "border-emerald-500 bg-emerald-100 text-emerald-500"
+                        ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-400/15 text-emerald-500"
                         : index < activeStep
-                          ? "border-emerald-500 bg-emerald-100 text-emerald-500"
+                          ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-400/15 text-emerald-500"
                           : "border-border bg-whitetext-[#5E656E]"
                         }`}
                     >
@@ -527,11 +527,11 @@ export function DeliveryJourney() {
 
                   <button
                     onClick={() => setActiveStep(index)}
-                    className={`mb-4 sm:mb-6 flex-1 rounded-2xl border p-4 sm:p-5 text-left transition-all duration-300 cursor-pointer ${isActive ? "border-emerald-500 bg-emerald-100/70 shadow-sm" : "border-transparent"
+                    className={`mb-4 sm:mb-6 flex-1 rounded-2xl border p-4 sm:p-5 text-left transition-all duration-300 cursor-pointer ${isActive ? "border-emerald-500 bg-emerald-100/70 dark:bg-emerald-400/15 shadow-sm" : "border-transparent"
                       }`}
                   >
                     <p
-                      className={`text-[11px] sm:text-xs font-bold uppercase tracking-wide ${isActive ? "text-emerald-600" : "text-transparent"
+                      className={`text-[11px] sm:text-xs font-bold uppercase tracking-wide ${isActive ? "text-emerald-600 dark:text-emerald-300" : "text-transparent"
                         }`}
                     >
                       Step {String(index + 1).padStart(2, "0")} &middot; Active
@@ -541,7 +541,7 @@ export function DeliveryJourney() {
                       className={`grid overflow-hidden transition-all duration-300 ${isActive ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                         }`}
                     >
-                      <p className="min-h-0 text-xs sm:text-sm leading-relaxed text-[#5E656E]">
+                      <p className="min-h-0 text-xs sm:text-sm leading-relaxed text-[#5E656E] dark:text-slate-400">
                         {step.description}
                       </p>
                     </div>

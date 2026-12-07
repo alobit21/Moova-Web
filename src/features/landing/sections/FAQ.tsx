@@ -47,14 +47,14 @@ const FAQ_ITEMS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24">
+    <section id="faq" className="bg-white dark:bg-[#131B2C] py-16 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-12 text-center">
         <TextReveal
           as="h2"
           text="Frequently Asked Questions"
           delay={0}
           staggerDelay={60}
-          className="text-3xl sm:text-4xl lg:text-5xl font-semibold  text-[#1F3B89] tracking-tight"
+          className="text-3xl sm:text-4xl lg:text-5xl font-semibold  text-[#1F3B89] dark:text-[#9DB6F8] tracking-tight"
         />
 
         <Accordion defaultValue={["what-is-moova"]} className="mt-10 sm:mt-14 gap-3 sm:gap-4 text-left">
@@ -62,7 +62,7 @@ export function FAQ() {
             <AOSReveal key={item.value} animation="fade-up" delay={index * 70}>
               <AccordionItem
                 value={item.value}
-                className="rounded-2xl border border-border bg-white px-4 sm:px-6 not-last:border-b-0"
+                className="rounded-2xl border border-border bg-white dark:bg-[#131B2C] px-4 sm:px-6 not-last:border-b-0"
               >
                 <AccordionTrigger className="py-4 sm:py-5 text-sm sm:text-lg font-semibold text-foreground hover:no-underline text-left cursor-pointer">
                   {item.question}
