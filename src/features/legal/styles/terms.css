@@ -370,3 +370,42 @@
     font-size: 13px;
   }
 }
+
+/* Dark mode: the html element carries .dark (see src/lib/theme.tsx). The blue hero stays as it is. */
+.dark .terms-page {
+  --terms-blue: #8fa8f0;
+  --terms-ink: #f1f5f9;
+  --terms-line: rgb(255 255 255 / 10%);
+  --terms-text: #a3b0c4;
+  --terms-strong: #e2e8f0;
+}
+
+.dark .terms-page .contents-sidebar {
+  background: #131b2c;
+}
+
+.dark .terms-page .contents-toggle {
+  color: #94a3b8;
+}
+
+.dark .terms-page .contents-nav {
+  scrollbar-color: #334155 transparent;
+}
+
+.dark .terms-page .contents-nav a {
+  color: #a3b0c4;
+}
+
+.dark .terms-page .contents-nav a:hover {
+  background: rgb(255 255 255 / 6%);
+  color: #c7d6fb;
+}
+
+.dark .terms-page .contents-nav a.is-active {
+  background: rgb(143 168 240 / 14%);
+  color: #bcd0fc;
+}
+
+.dark .terms-page .contents-marker {
+  color: #64748b;
+}
