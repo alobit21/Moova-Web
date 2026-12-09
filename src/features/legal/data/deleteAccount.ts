@@ -6,7 +6,7 @@ export const deleteSections: LegalDocSection[] = [
   {
     label: "How to ask us to delete your account",
     clauses: [
-      "This page applies to the Moova Driver and Moova Merchant apps published by SmartCava Company Limited (MOOVA), and to any other Moova account.",
+      "This page applies to the Moova Driver and Moova Merchant apps and to any other Moova account. The apps are published on Google Play under the developer name Afingege Inc, our partner, on behalf of SmartCava Company Limited (MOOVA), which operates the service and handles these requests.",
       {
         text: "To delete your account and the personal information linked to it, send us a request:",
         subclauses: [
