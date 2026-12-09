@@ -7,7 +7,7 @@ const STORAGE_KEY = "moova-theme"
 
 /** Pages that have a dark design. Every other page (Treelink, review, rate, 404) stays light. */
 export const isThemablePath = (pathname: string) =>
-  /^\/(track(ing)?(\/.*)?|terms-and-conditions\/?)?$/.test(pathname)
+  /^\/(track(ing)?(\/.*)?|(terms-and-conditions|privacy-policy|delete-account)\/?)?$/.test(pathname)
 
 /** What a visitor sees until they pick one: the home page opens light, the other pages dark. */
 export const defaultTheme = (pathname: string): Theme => (pathname === "/" ? "light" : "dark")

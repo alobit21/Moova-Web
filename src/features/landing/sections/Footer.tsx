@@ -174,8 +174,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#FFFFFF]/60">
             <Link
-              to="/#privacy"
-              onClick={(e) => handleNavClick(e, "/#privacy")}
+              to="/privacy-policy"
               className="hover:text-[#FFFFFF] transition-colors"
             >
               Privacy Policy

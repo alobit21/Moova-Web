@@ -1,5 +1,5 @@
-import type { ReactNode } from "react"
 import { SEO } from "@/components/seo/SEO"
+import { ClauseList, LegalSection } from "@/features/legal/components/LegalBlocks"
 import { OnThisPage } from "@/features/legal/components/OnThisPage"
 import {
   contentsItems,
@@ -21,64 +21,6 @@ const aboutMoovaClauses: Clause[] = [
   "MOOVA is an AI-powered last-mile delivery and customer trust platform developed by SmartCava Company Limited, a registered technology company in Tanzania.",
   "Moova helps online businesses manage deliveries, improve customer experience, and build trust with buyers through transparent delivery operations, real-time tracking, and merchant credibility tools.",
 ]
-
-interface ClauseListProps {
-  clauses: Clause[]
-  prefix: string
-  startAt?: number
-}
-
-function ClauseList({ clauses, prefix, startAt = 1 }: ClauseListProps) {
-  return (
-    <ol className="clause-list">
-      {clauses.map((clause, index) => {
-        const text = typeof clause === "string" ? clause : clause.text
-        const subclauses = typeof clause === "string" ? [] : clause.subclauses
-
-        return (
-          <li key={`${prefix}-${index + 1}`}>
-            <span className="clause-number">
-              {prefix}
-              {index + startAt}
-            </span>
-            <div className="clause-content">
-              <p>{text}</p>
-              {subclauses.length ? (
-                <div className="subclause-list">
-                  {subclauses.map((subclause, subclauseIndex) => (
-                    <div className="subclause-item" key={`${index}-${subclauseIndex}`}>
-                      <span className="subclause-label">{String.fromCharCode(97 + subclauseIndex)})</span>
-                      <p>{subclause}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </li>
-        )
-      })}
-    </ol>
-  )
-}
-
-interface LegalSectionProps {
-  id: string
-  label: string
-  number?: number
-  part?: string
-  children: ReactNode
-}
-
-function LegalSection({ id, label, number, part, children }: LegalSectionProps) {
-  return (
-    <section className="legal-section" id={id} aria-labelledby={`${id}-heading`}>
-      {part ? <p className="section-kicker">{part}</p> : null}
-      {number ? <p className="section-kicker">Section {String(number).padStart(2, "0")}</p> : null}
-      <h2 id={`${id}-heading`}>{label}</h2>
-      {children}
-    </section>
-  )
-}
 
 /** Moova's Terms and Conditions, with a table of contents that follows the reader. */
 export function TermsPage() {
