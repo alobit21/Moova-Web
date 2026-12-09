@@ -33,7 +33,7 @@
         var path = location.pathname, pick = null;
         try { pick = localStorage.getItem("moova-theme"); } catch (e) {}
         if (pick !== "dark" && pick !== "light") pick = null;
-        var themable = /^\/(track(ing)?(\/.*)?|terms-and-conditions\/?)?$/.test(path);
+        var themable = /^\/(track(ing)?(\/.*)?|(terms-and-conditions|privacy-policy|delete-account)\/?)?$/.test(path);
         if (themable && (pick || (path === "/" ? "light" : "dark")) === "dark") document.documentElement.classList.add("dark");
       })();
     </script>

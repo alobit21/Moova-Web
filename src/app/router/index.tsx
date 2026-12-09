@@ -6,6 +6,8 @@ import { RatePage } from "@/features/rating/pages/RatePage"
 import { ReviewPage } from "@/features/rating/pages/ReviewPage"
 import { TreelinkPage } from "@/features/treelink/pages/TreelinkPage"
 import { TermsPage } from "@/features/legal/pages/TermsPage"
+import { PrivacyPage } from "@/features/legal/pages/PrivacyPage"
+import { DeleteAccountPage } from "@/features/legal/pages/DeleteAccountPage"
 
 export function AppRoutes() {
   return (
@@ -24,6 +26,9 @@ export function AppRoutes() {
       <Route path="/s/:slug" element={<TreelinkPage />} />
       <Route path="/terms-and-conditions" element={<TermsPage />} />
       <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
+      <Route path="/privacy-policy" element={<PrivacyPage />} />
+      <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+      <Route path="/delete-account" element={<DeleteAccountPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
