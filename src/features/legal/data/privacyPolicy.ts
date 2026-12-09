@@ -8,6 +8,7 @@ export const privacySections: LegalDocSection[] = [
     clauses: [
       "MOOVA is an AI-powered last-mile delivery and customer trust platform operated by SmartCava Company Limited, a company registered in the United Republic of Tanzania (“Moova”, “we”, “us” or “our”).",
       "This Privacy Policy explains what personal information we collect, why we collect it, who we share it with, how long we keep it and what choices you have. It covers the Moova website (moova.co.tz), the Moova Merchant app, the Moova Driver app, our order tracking and feedback pages, and the SMS and WhatsApp messages we send about deliveries.",
+      "The Moova Merchant and Moova Driver apps are published on Google Play under the developer name Afingege Inc, our partner, on behalf of SmartCava Company Limited (MOOVA). Afingege Inc only publishes the apps; SmartCava Company Limited operates the service.",
       "We are the controller of the personal information described in this policy. You can reach us at smartcava@moova.co.tz or on +255 753 156 659.",
     ],
   },
