@@ -18,10 +18,11 @@ export const privacySections: LegalDocSection[] = [
       {
         text: "Depending on how you use Moova, we collect:",
         subclauses: [
-          "Account information: your name, phone number, shop or business name and details, and the profile photo or shop images you add. We verify your phone number with a one-time code sent by SMS or WhatsApp.",
+          "Account information: your name, phone number, email address, city or region, shop or business name and details, and the profile photo or shop images you add. We verify your phone number with a one-time code sent by SMS or WhatsApp.",
           "Order and delivery information: pickup and delivery addresses, the recipient’s name and phone number, the items being delivered, delivery fees, order status and delivery history.",
           "Location: for drivers, the device’s precise location while the Moova Driver app is online and tracking a delivery, including while the app runs in the background with a visible notification. For merchants, the location you choose when setting a shop or pickup address. Recipients can see the live location of their delivery on the tracking page.",
           "Photos: images you choose from your gallery, such as a profile photo, shop photo or product photo. We do not read your other photos.",
+          "Driver verification information: for drivers, your national ID (NIDA) number, vehicle type and licence plate number, and photos of your driving licence, vehicle registration (logbook), LATRA card and, if you choose to add it, your insurance card. We use these only to check that you may work as a driver and to keep deliveries safe, and our team reviews them.",
           "Ratings and feedback: ratings and comments a recipient or merchant leaves about a delivery or a shop.",
           "Earnings and rewards records: for drivers, records of deliveries, earnings and rewards, and the mobile money number used for payouts where applicable.",
           "Device and technical information: a push notification token, device model and operating system, app version, IP address, crash and diagnostic logs, and how the apps are used.",
@@ -38,6 +39,7 @@ export const privacySections: LegalDocSection[] = [
         text: "We use personal information to:",
         subclauses: [
           "create and secure accounts and verify phone numbers;",
+          "verify drivers’ identity and vehicle documents before they can take deliveries;",
           "arrange, assign, track and complete deliveries, and tell merchants, drivers and recipients what is happening with an order;",
           "send delivery updates and one-time codes by SMS, WhatsApp and push notification;",
           "show live delivery tracking and let recipients rate their delivery;",
@@ -87,6 +89,7 @@ export const privacySections: LegalDocSection[] = [
     clauses: [
       "We keep account information for as long as the account is active. When an account is deleted we erase or anonymise its personal information within 30 days, apart from the records described below.",
       "We keep order, delivery, payment and earnings records for the period required by applicable law, such as tax and accounting rules, and for as long as needed to resolve disputes. Technical logs are kept for a shorter period and then deleted.",
+      "Driver verification documents are kept while the account is active and erased or anonymised within 30 days of deletion, unless the law requires us to keep them.",
     ],
   },
   {
