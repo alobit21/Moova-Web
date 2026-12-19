@@ -61,6 +61,169 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Moova Foundations (src/assets/images/foundation/Foundations.png).
+   Colour = audience: blue speaks to sellers, green to buyers and trust, gold-on-ink to riders.
+   One action colour for every CTA. Each token notes the Foundations name it comes from. */
+@theme {
+    /* The width the designs are drawn at: from here up a page matches them 1:1 */
+    --breakpoint-design: 90rem;
+    /* Page content width at the design size (max-w-page) */
+    --container-page: 90rem;
+
+    --color-cream: #FFF8EC;                   /* bg/cream */
+    --color-ink: #14275E;                     /* bg/ink, bg/inverse, text/primary, border/ink */
+    --color-ink-soft: #3D4451;                /* text/secondary */
+    --color-ink-muted: #6B7280;               /* text/muted */
+    --color-surface-muted: #F3F4F6;           /* surface/muted */
+    --color-surface-merchant: #EEF2FF;        /* surface/merchant */
+    --color-surface-merchant-strong: #DCE5FF; /* surface/merchant-strong */
+    --color-surface-buyer: #E6F8EF;           /* surface/buyer */
+    --color-surface-rider: #FFF1CC;           /* surface/rider */
+    --color-feed-pink: #FFD3E6;               /* surface/feed-pink */
+    --color-feed-lilac: #DCD6FF;              /* surface/feed-lilac */
+    --color-action: #2966E6;                  /* action/primary, border/brand */
+    --color-action-hover: #1F3B89;            /* action/primary-hover */
+    --color-brand-primary: #1F3B89;           /* brand/primary, text/brand */
+    --color-trust: #00B76B;                   /* accent/trust */
+    --color-trust-strong: #00955A;            /* text/trust */
+    --color-reward: #FFC233;                  /* accent/reward, text/reward */
+    --color-energy: #FF7A2F;                  /* accent/energy */
+    --color-line: #E5E7EB;                    /* border/subtle */
+
+    /* Typography: Instrument Sans at every size */
+    --text-display-hero: 104px;               /* Display/Hero */
+    --text-display-hero--line-height: 1.02;
+    --text-display-hero--letter-spacing: -0.04em;
+    --text-display-h1: 72px;                  /* Display/H1 */
+    --text-display-h1--line-height: 1.04;
+    --text-display-h1--letter-spacing: -0.035em;
+    --text-heading-h2: 56px;                  /* Heading/H2 */
+    --text-heading-h2--line-height: 1.08;
+    --text-heading-h2--letter-spacing: -0.03em;
+    --text-heading-h3: 32px;                  /* Heading/H3 */
+    --text-heading-h3--line-height: 1.15;
+    --text-heading-h4: 24px;                  /* Heading/H4 */
+    --text-heading-h4--line-height: 1.25;
+    --text-stat: 56px;                        /* Stat/Number */
+    --text-stat--line-height: 1;
+    --text-mobile-hero: 52px;                 /* Mobile/Hero */
+    --text-mobile-hero--line-height: 1.04;
+    --text-mobile-hero--letter-spacing: -0.035em;
+    --text-mobile-h2: 36px;                   /* Mobile/H2 */
+    --text-mobile-h2--line-height: 1.1;
+    --text-body-lg: 20px;                     /* Body/Large */
+    --text-body-lg--line-height: 1.5;
+    --text-body: 16px;                        /* Body/Default */
+    --text-body--line-height: 1.5;
+    --text-body-sm: 14px;                     /* Body/Small */
+    --text-body-sm--line-height: 1.45;
+    --text-label: 16px;                       /* Label/Button, Label/Strong */
+    --text-label--line-height: 1.25;
+    --text-label-sm: 13px;                    /* Label/Small */
+    --text-label-sm--line-height: 1.3;
+    --text-eyebrow: 13px;                     /* Eyebrow */
+    --text-eyebrow--line-height: 1.3;
+    --text-eyebrow--letter-spacing: 0.08em;
+
+    /* The flat offset shadow every bordered Moova surface casts */
+    --shadow-ink-sm: 2px 2px 0 0 var(--color-ink);
+    --shadow-ink: 4px 4px 0 0 var(--color-ink);
+    --shadow-ink-lg: 6px 6px 0 0 var(--color-ink);
+    --shadow-float: 0 24px 48px -12px rgb(20 39 94 / 0.18);
+
+    /* Motion, timed as in the reference site */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --animate-nav-in: nav-in 0.8s var(--ease-spring) both;
+    --animate-float: float 6s ease-in-out infinite;
+    /* The ride is 12s and starts mid-cycle, so the rider is already on the road at load */
+    --animate-rider-drive: rider-drive 12s cubic-bezier(0.45, 0.05, 0.4, 1) -5.5s infinite;
+    --animate-rider-bob: rider-bob 0.34s ease-in-out infinite alternate;
+    --animate-speed-lines: speed-lines 0.45s linear infinite, speed-lines-while-moving 12s linear -5.5s infinite;
+
+    @keyframes nav-in {
+        from { transform: translateY(-140%); }
+        to { transform: none; }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    /* Rides in, waits at the drop-off point (--rider-stop), then rides on */
+    @keyframes rider-drive {
+        0% { transform: translateX(-14%); }
+        38%, 56% { transform: translateX(var(--rider-stop)); }
+        100% { transform: translateX(108%); }
+    }
+    @keyframes rider-bob {
+        from { transform: translateY(0) rotate(0deg); }
+        to { transform: translateY(-2.5px) rotate(-0.8deg); }
+    }
+    @keyframes speed-lines {
+        from { transform: translateX(30%); opacity: 0.6; }
+        to { transform: translateX(-25%); opacity: 0; }
+    }
+    /* Speed lines only while the rider is moving (hidden during the stop in rider-drive) */
+    @keyframes speed-lines-while-moving {
+        0%, 36% { visibility: visible; }
+        37%, 57% { visibility: hidden; }
+        58%, 100% { visibility: visible; }
+    }
+}
+
+/* Scroll reveal (see components/animation/Reveal.tsx). Plays once, delayed by --reveal-delay.
+   up:   rises 70px into place.  hero: drops in from above at 80% and springs to size.
+   grow: stands up from its base (buildings). */
+[data-reveal] {
+    transition:
+        opacity 1.2s cubic-bezier(0, 0, 0.2, 1) var(--reveal-delay, 0ms),
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+[data-reveal="up"]:not([data-shown]) { opacity: 0; transform: translateY(70px); }
+[data-reveal="hero"] {
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 0.8, 0.24, 1) var(--reveal-delay, 0ms),
+        transform 1s var(--ease-spring) var(--reveal-delay, 0ms);
+}
+[data-reveal="hero"]:not([data-shown]) { opacity: 0; transform: translateY(-64px) scale(0.8); }
+[data-reveal="grow"] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition:
+        opacity 0.4s ease var(--reveal-delay, 0ms),
+        transform 0.9s var(--ease-spring) var(--reveal-delay, 0ms);
+}
+[data-reveal="grow"]:not([data-shown]) { opacity: 0; transform: scaleY(0.1); }
+
+/* Hover and press, as in the reference site.
+   motion-press: buttons and pills grow and cast the ink shadow, then press in.
+   motion-press-text: the same for bare text links, without the shadow.
+   motion-lift: cards lift up-left with a deeper shadow. */
+@utility motion-press {
+    transition: scale 0.15s var(--ease-standard), box-shadow 0.15s var(--ease-standard), background-color 0.15s;
+    &:hover { scale: 1.06; box-shadow: 5px 5px 0 0 var(--color-ink); }
+    &:active { scale: 0.95; box-shadow: none; }
+}
+@utility motion-press-text {
+    transition: scale 0.15s var(--ease-standard), color 0.15s;
+    &:hover { scale: 1.06; }
+    &:active { scale: 0.95; }
+}
+@utility motion-lift {
+    transition: translate 0.25s var(--ease-standard), scale 0.25s var(--ease-standard), box-shadow 0.25s var(--ease-standard);
+    &:hover {
+        translate: -3px -4px;
+        scale: 1.03;
+        box-shadow: 6px 8px 0 0 var(--color-ink), 0 24px 48px rgb(20 39 94 / 0.18);
+    }
+    &:active {
+        translate: 2px 2px;
+        scale: 0.98;
+        box-shadow: 1px 1px 0 0 var(--color-ink);
+        transition-duration: 0.12s;
+    }
+}
+
 :root {
     --brand: #2648A6;
     --tracking: #829ce2;
