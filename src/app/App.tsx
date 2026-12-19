@@ -11,6 +11,8 @@ import { Loader } from "@/components/ui/loader"
 function App() {
   const location = useLocation()
   const standalone = /^\/(r|feedback|s|shop)\//.test(location.pathname)
+  // The home page is the first part of the revamp and carries its own header
+  const revamped = location.pathname === "/"
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   useEffect(() => {
@@ -57,7 +59,7 @@ function App() {
         subtext="Turn every first delivery into a reason for customers to come back."
       />
       {/* The review page is a page of its own (private link from a message): no site navigation around it */}
-      {!standalone && <Header />}
+      {!standalone && !revamped && <Header />}
       <AppRoutes />
       {!standalone && <Footer />}
       {!standalone && <ScrollControls />}

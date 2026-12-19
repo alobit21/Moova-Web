@@ -1,0 +1,126 @@
+import { ArrowRight, Menu } from "lucide-react"
+import { Link, useLocation } from "react-router-dom"
+import moovaLogo from "@/assets/images/logo/Merchant.png"
+import { PillButton } from "@/components/brand/PillButton"
+import { SmartLink } from "@/components/brand/SmartLink"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { usePinned } from "@/hooks/usePinned"
+import { SITE_LINKS, SITE_NAV } from "@/lib/site-links"
+import { cn } from "@/lib/utils"
+
+/** How far the header pins from the top of the screen once the page scrolls under it. */
+const PIN_TOP_PX = 12
+
+/**
+ * The revamp's header: logo, audience nav, log in and the primary CTA. It slides in on load, scrolls
+ * with the page until it is 12px from the top, then stays there with a shadow.
+ *
+ * Place it straight after the element above it: it takes no room in the flow and is drawn 48px
+ * (top-12) below that point, so the section behind it leaves room for it: the 48px gap plus the
+ * header's height, 104px (56px header) and from sm 116px (68px header).
+ */
+export function SiteHeader() {
+  const { pathname } = useLocation()
+  const [headerRef, pinned] = usePinned<HTMLElement>(PIN_TOP_PX)
+
+  return (
+    // Sticks at 12px - 48px, so the header drawn 48px lower pins exactly 12px from the top
+    <div className="sticky top-[-36px] z-50 h-0">
+      <header
+        ref={headerRef}
+        className={cn(
+          "absolute inset-x-0 top-12 animate-nav-in transition-[filter] duration-300",
+          pinned && "drop-shadow-[0_12px_28px_rgb(20_39_94/0.16)]"
+        )}
+      >
+        <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-5 md:px-10 xl:px-20">
+          <Link
+            to="/"
+            aria-label="Moova home"
+            className="flex h-14 items-center rounded-full border-2 border-ink bg-white px-5 sm:h-[68px] sm:px-6"
+          >
+            <img src={moovaLogo} alt="Moova" className="h-7 w-auto sm:h-9" />
+          </Link>
+
+          <nav aria-label="Main" className="hidden rounded-full border-2 border-ink bg-white p-1.5 lg:block">
+            <ul className="flex items-center">
+              {SITE_NAV.map((link) => {
+                const active = pathname === link.href
+                return (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "block rounded-full px-4 py-1.5 text-[17px] leading-6 font-medium",
+                        active ? "bg-action text-white" : "text-ink"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <SmartLink
+              href={SITE_LINKS.login}
+              className="hidden h-10 items-center rounded-full px-5 text-[17px] font-medium text-brand-primary motion-press lg:inline-flex"
+            >
+              Log in
+            </SmartLink>
+            <PillButton href={SITE_LINKS.startFree} size="md" className="hidden sm:inline-flex">
+              Start free <ArrowRight className="size-5" aria-hidden />
+            </PillButton>
+            <MobileMenu pathname={pathname} />
+          </div>
+        </div>
+      </header>
+    </div>
+  )
+}
+
+function MobileMenu({ pathname }: { pathname: string }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type="button"
+            className="grid size-12 place-items-center rounded-full border-2 border-ink bg-white text-ink motion-press lg:hidden"
+          >
+            <Menu className="size-5" aria-hidden />
+            <span className="sr-only">Open menu</span>
+          </button>
+        }
+      />
+      <DropdownMenuContent align="end" sideOffset={10} className="z-50 w-[calc(100vw-2.5rem)] max-w-72 p-2">
+        {SITE_NAV.map((link) => (
+          <DropdownMenuItem
+            key={link.href}
+            className={cn(
+              "cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium",
+              pathname === link.href ? "bg-surface-merchant font-semibold text-action" : "text-ink"
+            )}
+            render={<Link to={link.href}>{link.label}</Link>}
+          />
+        ))}
+        <DropdownMenuItem
+          className="cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium text-brand-primary"
+          render={<SmartLink href={SITE_LINKS.login}>Log in</SmartLink>}
+        />
+        <DropdownMenuItem
+          className="mt-2 justify-center rounded-full bg-action py-3 text-label font-semibold text-white sm:hidden"
+          render={<SmartLink href={SITE_LINKS.startFree}>Start free</SmartLink>}
+        />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
