@@ -16,25 +16,41 @@ import { cn } from "@/lib/utils"
 /** How far the header pins from the top of the screen once the page scrolls under it. */
 const PIN_TOP_PX = 12
 
+interface HeaderCta {
+  label: string
+  href: string | undefined
+}
+
+interface SiteHeaderProps {
+  /** Gap between the element above and the header, in px: 48 on Home, 25 on the audience pages. */
+  offset?: number
+  cta?: HeaderCta
+  /** The design shows Log in on Home only. */
+  showLogin?: boolean
+}
+
+const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree }
+
 /**
  * The revamp's header: logo, audience nav, log in and the primary CTA. It slides in on load, scrolls
  * with the page until it is 12px from the top, then stays there with a shadow.
  *
- * Place it straight after the element above it: it takes no room in the flow and is drawn 48px
- * (top-12) below that point, so the section behind it leaves room for it: the 48px gap plus the
- * header's height, 104px (56px header) and from sm 116px (68px header).
+ * Place it straight after the element above it: it takes no room in the flow and is drawn `offset`px
+ * below that point, so the section behind it leaves room for it: the offset plus the header's
+ * height, 56px and from sm 68px.
  */
-export function SiteHeader() {
+export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true }: SiteHeaderProps) {
   const { pathname } = useLocation()
   const [headerRef, pinned] = usePinned<HTMLElement>(PIN_TOP_PX)
 
   return (
-    // Sticks at 12px - 48px, so the header drawn 48px lower pins exactly 12px from the top
-    <div className="sticky top-[-36px] z-50 h-0">
+    // Sticks `offset`px above the pin line, so the header drawn `offset`px lower pins exactly at it
+    <div className="sticky z-50 h-0" style={{ top: PIN_TOP_PX - offset }}>
       <header
         ref={headerRef}
+        style={{ top: offset }}
         className={cn(
-          "absolute inset-x-0 top-12 animate-nav-in transition-[filter] duration-300",
+          "absolute inset-x-0 animate-nav-in transition-[filter] duration-300",
           pinned && "drop-shadow-[0_12px_28px_rgb(20_39_94/0.16)]"
         )}
       >
@@ -42,7 +58,7 @@ export function SiteHeader() {
           <Link
             to="/"
             aria-label="Moova home"
-            className="flex h-14 items-center rounded-full border-2 border-ink bg-white px-5 sm:h-[68px] sm:px-6"
+            className="flex h-14 items-center rounded-full border-2 border-ink bg-white px-5 sm:h-[68px]"
           >
             <img src={moovaLogo} alt="Moova" className="h-7 w-auto sm:h-9" />
           </Link>
@@ -69,17 +85,20 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <SmartLink
-              href={SITE_LINKS.login}
-              className="hidden h-10 items-center rounded-full px-5 text-[17px] font-medium text-brand-primary motion-press lg:inline-flex"
-            >
-              Log in
-            </SmartLink>
-            <PillButton href={SITE_LINKS.startFree} size="md" className="hidden sm:inline-flex">
-              Start free <ArrowRight className="size-5" aria-hidden />
+          {/* From lg the actions keep Home's width (Log in + Start free), so the nav stays put across pages */}
+          <div className="flex items-center justify-end gap-3 lg:min-w-[243px]">
+            {showLogin && (
+              <SmartLink
+                href={SITE_LINKS.login}
+                className="hidden h-10 items-center rounded-full px-5 text-[17px] font-medium text-brand-primary motion-press lg:inline-flex"
+              >
+                Log in
+              </SmartLink>
+            )}
+            <PillButton href={cta.href} size="md" className="hidden sm:inline-flex">
+              {cta.label} <ArrowRight className="size-5" aria-hidden />
             </PillButton>
-            <MobileMenu pathname={pathname} />
+            <MobileMenu pathname={pathname} cta={cta} showLogin={showLogin} />
           </div>
         </div>
       </header>
@@ -87,7 +106,7 @@ export function SiteHeader() {
   )
 }
 
-function MobileMenu({ pathname }: { pathname: string }) {
+function MobileMenu({ pathname, cta, showLogin }: { pathname: string; cta: HeaderCta; showLogin: boolean }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -112,13 +131,15 @@ function MobileMenu({ pathname }: { pathname: string }) {
             render={<Link to={link.href}>{link.label}</Link>}
           />
         ))}
-        <DropdownMenuItem
-          className="cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium text-brand-primary"
-          render={<SmartLink href={SITE_LINKS.login}>Log in</SmartLink>}
-        />
+        {showLogin && (
+          <DropdownMenuItem
+            className="cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium text-brand-primary"
+            render={<SmartLink href={SITE_LINKS.login}>Log in</SmartLink>}
+          />
+        )}
         <DropdownMenuItem
           className="mt-2 justify-center rounded-full bg-action py-3 text-label font-semibold text-white sm:hidden"
-          render={<SmartLink href={SITE_LINKS.startFree}>Start free</SmartLink>}
+          render={<SmartLink href={cta.href}>{cta.label}</SmartLink>}
         />
       </DropdownMenuContent>
     </DropdownMenu>

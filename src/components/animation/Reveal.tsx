@@ -11,13 +11,14 @@ interface RevealProps {
   delay?: number
   as?: ElementType
   className?: string
+  style?: CSSProperties
 }
 
 /**
  * Plays its entrance once. The motion itself lives in index.css ([data-reveal]).
  * "hero" items on the first screen play on load; anything lower rises in ("up") when it scrolls into view.
  */
-export function Reveal({ children, variant = "up", delay = 0, as: Tag = "div", className }: RevealProps) {
+export function Reveal({ children, variant = "up", delay = 0, as: Tag = "div", className, style }: RevealProps) {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
   const [motion, setMotion] = useState(variant)
   const [playOnLoad, setPlayOnLoad] = useState(false)
@@ -43,7 +44,7 @@ export function Reveal({ children, variant = "up", delay = 0, as: Tag = "div", c
       ref={ref}
       data-reveal={motion}
       data-shown={inView || playOnLoad || undefined}
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      style={{ ...style, "--reveal-delay": `${delay}ms` } as CSSProperties}
       className={className}
     >
       {children}

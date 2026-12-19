@@ -1,4 +1,4 @@
-import { Asterisk, Bike, Check, MessageSquare, Phone, Star, type LucideIcon } from "lucide-react"
+import { Bike, Check, type LucideIcon } from "lucide-react"
 
 export interface HeroNotification {
   icon: LucideIcon
@@ -28,18 +28,6 @@ export const HERO_NOTIFICATIONS: HeroNotification[] = [
     body: "Delivered to Goba Njia Nne. Thanks for choosing Moova!",
     position: "left-[60px] top-[541px]",
   },
-]
-
-export interface FeatureChip {
-  icon: LucideIcon
-  label: string
-}
-
-export const HERO_FEATURE_CHIPS: FeatureChip[] = [
-  { icon: MessageSquare, label: "Live updates on orders" },
-  { icon: Star, label: "Highly rated riders" },
-  { icon: Phone, label: "24/7 support for customers & sellers" },
-  { icon: Asterisk, label: "Quick & easy onboarding" },
 ]
 
 export type BuildingTone = "light" | "white" | "blue"

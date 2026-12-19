@@ -5,7 +5,7 @@ import { getWhatsAppLink, WHATSAPP_LINK } from "@/api"
  * components render it as plain text rather than a dead link.
  */
 export const SITE_LINKS: Record<
-  "startFree" | "getQuote" | "claimOffer" | "track" | "login" | "googlePlay" | "appStore",
+  "startFree" | "getQuote" | "claimOffer" | "track" | "login" | "getApp" | "googlePlay" | "appStore",
   string | undefined
 > = {
   startFree: WHATSAPP_LINK,
@@ -13,6 +13,7 @@ export const SITE_LINKS: Record<
   claimOffer: getWhatsAppLink("Hi Moova, I'd like to claim the beta offer with code WELCOME1."),
   track: "/tracking",
   login: undefined,
+  getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
 }
@@ -22,7 +23,7 @@ export interface NavLink {
   href: string
 }
 
-/** The audience pages of the revamp; only Home exists so far. */
+/** The audience pages of the revamp. */
 export const SITE_NAV: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Sellers", href: "/sellers" },
