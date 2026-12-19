@@ -140,6 +140,9 @@
     --animate-rider-drive: rider-drive 12s cubic-bezier(0.45, 0.05, 0.4, 1) -5.5s infinite;
     --animate-rider-bob: rider-bob 0.34s ease-in-out infinite alternate;
     --animate-speed-lines: speed-lines 0.45s linear infinite, speed-lines-while-moving 12s linear -5.5s infinite;
+    /* A bike parked in a scene (the reference's .ride): the engine shakes it and speed lines stream behind */
+    --animate-ride-engine: ride-engine 0.28s ease-in-out infinite alternate;
+    --animate-ride-streak: speed-lines 0.5s linear infinite;
 
     @keyframes nav-in {
         from { transform: translateY(-140%); }
@@ -162,6 +165,10 @@
     @keyframes speed-lines {
         from { transform: translateX(30%); opacity: 0.6; }
         to { transform: translateX(-25%); opacity: 0; }
+    }
+    @keyframes ride-engine {
+        from { transform: translateY(0); }
+        to { transform: translateY(-2px); }
     }
     /* Speed lines only while the rider is moving (hidden during the stop in rider-drive) */
     @keyframes speed-lines-while-moving {

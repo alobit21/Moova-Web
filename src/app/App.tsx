@@ -8,11 +8,14 @@ import { Footer } from "@/features/landing/sections/Footer"
 import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
+/** Pages rebuilt from the revamp design. */
+const REVAMPED_PATHS = new Set(["/", "/sellers"])
+
 function App() {
   const location = useLocation()
   const standalone = /^\/(r|feedback|s|shop)\//.test(location.pathname)
-  // The home page is the first part of the revamp and carries its own header
-  const revamped = location.pathname === "/"
+  // The revamped pages carry their own header
+  const revamped = REVAMPED_PATHS.has(location.pathname)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   useEffect(() => {
