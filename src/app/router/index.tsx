@@ -9,12 +9,14 @@ import { TermsPage } from "@/features/legal/pages/TermsPage"
 import { PrivacyPage } from "@/features/legal/pages/PrivacyPage"
 import { DeleteAccountPage } from "@/features/legal/pages/DeleteAccountPage"
 import { SellersPage } from "@/features/sellers/pages/SellersPage"
+import { RidersPage } from "@/features/riders/pages/RidersPage"
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/sellers" element={<SellersPage />} />
+      <Route path="/riders" element={<RidersPage />} />
       <Route path="/tracking" element={<TrackingPage />} />
       <Route path="/track" element={<TrackingPage />} />
       <Route path="/track/:orderNumber" element={<TrackingPage />} />

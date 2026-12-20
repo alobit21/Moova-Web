@@ -10,7 +10,7 @@ import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
 /** Pages rebuilt from the revamp design. */
-const REVAMPED_PATHS = new Set(["/", "/sellers"])
+const REVAMPED_PATHS = new Set(["/", "/sellers", "/riders"])
 
 function App() {
   const location = useLocation()

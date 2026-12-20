@@ -23,6 +23,19 @@ export function GooglePlayGlyph(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+/** The Google Play triangle in Moova's own colours, as the Riders design draws it. */
+export function BrandPlayGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path d="M1 1.5 12.5 11.75 1 22Z" fill="var(--color-trust)" />
+      {/* The design's blue here is its own (not the action blue) */}
+      <path d="M1 1.5 14.5 8.6V11.75H12.5Z" fill="#2F5BE0" />
+      <path d="M1 22 12.5 11.75H14.5V14.9Z" fill="var(--color-energy)" />
+      <path d="M14.5 8.6 20.5 11.75 14.5 14.9Z" fill="var(--color-reward)" />
+    </svg>
+  )
+}
+
 export function AppleGlyph(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>

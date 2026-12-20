@@ -27,6 +27,8 @@ interface SiteHeaderProps {
   cta?: HeaderCta
   /** The design shows Log in on Home only. */
   showLogin?: boolean
+  /** The wordmark in the logo pill: the Merchant logo by default, the Driver logo on Riders. */
+  logo?: string
 }
 
 const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree }
@@ -39,7 +41,7 @@ const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree 
  * below that point, so the section behind it leaves room for it: the offset plus the header's
  * height, 56px and from sm 68px.
  */
-export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true }: SiteHeaderProps) {
+export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, logo = moovaLogo }: SiteHeaderProps) {
   const { pathname } = useLocation()
   const [headerRef, pinned] = usePinned<HTMLElement>(PIN_TOP_PX)
 
@@ -60,7 +62,7 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true }: 
             aria-label="Moova home"
             className="flex h-14 items-center rounded-full border-2 border-ink bg-white px-5 sm:h-[68px]"
           >
-            <img src={moovaLogo} alt="Moova" className="h-7 w-auto sm:h-9" />
+            <img src={logo} alt="Moova" className="h-7 w-auto sm:h-9" />
           </Link>
 
           <nav aria-label="Main" className="hidden rounded-full border-2 border-ink bg-white p-1.5 lg:block">

@@ -19,7 +19,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { label: "For sellers", href: "/sellers" },
-      { label: "For riders", href: undefined },
+      { label: "For riders", href: "/riders" },
       { label: "Track an order", href: SITE_LINKS.track },
       { label: "Moova Verified", href: undefined },
       { label: "Shop Link", href: undefined },
