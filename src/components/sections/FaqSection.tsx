@@ -1,9 +1,10 @@
 import { Accordion } from "@base-ui/react/accordion"
-import { ChevronDown, MessageSquare } from "lucide-react"
+import { ChevronDown, MessageSquare, type LucideIcon } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
 import { PillButton } from "@/components/brand/PillButton"
 import { SectionIntro } from "@/components/sections/SectionIntro"
+import { cn } from "@/lib/utils"
 
 /** A question and its answer. */
 export interface Faq {
@@ -19,20 +20,26 @@ interface FaqSectionProps {
   eyebrow: string
   title: string
   items: Faq[]
-  /** The button under the heading. Without an href it shows but leads nowhere yet. */
-  contact: { label: string; href: string | undefined }
+  /** The button under the heading, with its icon (a message by default). Without an href it shows but leads nowhere yet. */
+  contact: { label: string; href: string | undefined; icon?: LucideIcon }
+  /** md: smaller heading and questions, as on Customers */
+  size?: "md" | "lg"
+  /** Overrides for the section, e.g. its top space where a design sets it differently */
+  className?: string
 }
 
 /** The questions on the right, one answer open at a time and the first to start with. */
-export function FaqSection({ id, titleId, eyebrow, title, items, contact }: FaqSectionProps) {
+export function FaqSection({ id, titleId, eyebrow, title, items, contact, size = "lg", className }: FaqSectionProps) {
+  const ContactIcon = contact.icon ?? MessageSquare
+
   return (
-    <section id={id} aria-labelledby={titleId} className="bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20">
+    <section id={id} aria-labelledby={titleId} className={cn("bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20", className)}>
       <div className="mx-auto grid max-w-page gap-10 lg:grid-cols-[minmax(280px,1fr)_minmax(0,780px)]">
         <div>
-          <SectionIntro eyebrow={eyebrow} title={<span id={titleId}>{title}</span>} />
+          <SectionIntro size={size} eyebrow={eyebrow} title={<span id={titleId}>{title}</span>} />
           <Reveal delay={revealDelay(1)} className="mt-6">
             <PillButton href={contact.href} variant="secondary" size="md" className="h-11">
-              {contact.label} <MessageSquare className="size-5" aria-hidden />
+              {contact.label} <ContactIcon className="size-5" aria-hidden />
             </PillButton>
           </Reveal>
         </div>
@@ -46,7 +53,12 @@ export function FaqSection({ id, titleId, eyebrow, title, items, contact }: FaqS
                 className="rounded-[16px] border border-line bg-surface-muted transition-[translate,box-shadow,background-color] duration-[160ms] hover:-translate-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-0.5 active:shadow-none data-open:border-2 data-open:border-ink data-open:bg-white"
               >
                 <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left transition-[padding] duration-[450ms] data-panel-open:pb-3 text-heading-h4 leading-[30px] font-semibold text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-action">
+                  <Accordion.Trigger
+                    className={cn(
+                      "group flex w-full items-center justify-between gap-6 px-6 text-left font-semibold text-ink outline-none transition-[padding] duration-[450ms] data-panel-open:pb-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-action",
+                      size === "md" ? "py-5 text-[19px] leading-7" : "py-6 text-heading-h4 leading-[30px]"
+                    )}
+                  >
                     {question}
                     <ChevronDown className="size-5 shrink-0 transition-transform duration-300 group-data-panel-open:rotate-180" aria-hidden />
                   </Accordion.Trigger>

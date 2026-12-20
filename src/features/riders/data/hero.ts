@@ -1,5 +1,3 @@
-import { Check, Loader, Package, Trophy, type LucideIcon } from "lucide-react"
-
 /*
  * The hero is drawn on a 1440 x 998 stage (the design from the top of the page to the bottom of the
  * road's yellow line). Every position below is in that stage's pixels.
@@ -53,16 +51,3 @@ export const SKYLINE: Building[] = [
   { x: 1344, width: 96, top: 872 },
 ]
 export const SKYLINE_PERIOD = 1460
-
-export interface TickerItem {
-  icon: LucideIcon
-  text: string
-}
-
-/** The live activity under the hero. The row is cut at the page edge, as in the design. */
-export const TICKER_ITEMS: TickerItem[] = [
-  { icon: Package, text: "Kicks TZ in Mbezi just sent a delivery · 2 min ago" },
-  { icon: Check, text: "Asha in Sinza received her order · 4 min ago" },
-  { icon: Trophy, text: "Rider Juma reached Bronze level · 9 min ago" },
-  { icon: Loader, text: "A new shop joined from Kariakoo" },
-]

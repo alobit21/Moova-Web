@@ -139,6 +139,8 @@
     --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-nav-in: nav-in 0.8s var(--ease-spring) both;
     --animate-float: float 6s ease-in-out infinite;
+    /* The live activity strip: its items roll by in a loop, so the last one is read in full too */
+    --animate-ticker: ticker 40s linear infinite;
     /* The ride is 12s and starts mid-cycle, so the rider is already on the road at load */
     --animate-rider-drive: rider-drive 12s cubic-bezier(0.45, 0.05, 0.4, 1) -5.5s infinite;
     --animate-rider-bob: rider-bob 0.34s ease-in-out infinite alternate;
@@ -152,6 +154,9 @@
     @keyframes nav-in {
         from { transform: translateY(-140%); }
         to { transform: none; }
+    }
+    @keyframes ticker {
+        to { transform: translateX(-50%); }
     }
     @keyframes float {
         0%, 100% { transform: translateY(0); }

@@ -9,12 +9,19 @@ const TONES = {
   dark: { eyebrow: "text-reward", title: "text-white", description: "text-white" },
 } as const
 
+/** lg: the design's 56px headings. md: a calmer 44px, for pages whose sections sit close together. */
+const SIZES = {
+  lg: { title: "text-mobile-h2 md:text-heading-h2 md:leading-[1.04]", description: "text-body-lg" },
+  md: { title: "text-[30px] leading-[1.15] md:text-[44px] md:leading-[1.1] md:tracking-[-0.03em]", description: "text-body md:text-[18px]" },
+} as const
+
 interface SectionIntroProps {
   eyebrow: string
   title: ReactNode
   description?: ReactNode
   tone?: keyof typeof TONES
   align?: "left" | "center"
+  size?: keyof typeof SIZES
   className?: string
   /** Overrides for the heading, e.g. its line height where a design sets it differently */
   titleClassName?: string
@@ -30,18 +37,20 @@ export function SectionIntro({
   description,
   tone = "light",
   align = "left",
+  size = "lg",
   className,
   titleClassName,
 }: SectionIntroProps) {
   const fillRef = useTextFill<HTMLDivElement>()
   const colors = TONES[tone]
+  const sizes = SIZES[size]
 
   return (
     <Reveal className={className}>
       <div ref={fillRef} className={cn("text-fill", align === "center" && "text-center")}>
         <p className={cn("text-eyebrow font-bold uppercase", colors.eyebrow)}>{eyebrow}</p>
-        <h2 className={cn("mt-[13px] text-mobile-h2 font-bold md:text-heading-h2 md:leading-[1.04]", colors.title, titleClassName)}>{title}</h2>
-        {description && <p className={cn("mt-3 text-body-lg", colors.description)}>{description}</p>}
+        <h2 className={cn("mt-[13px] font-bold", sizes.title, colors.title, titleClassName)}>{title}</h2>
+        {description && <p className={cn("mt-3", sizes.description, colors.description)}>{description}</p>}
       </div>
     </Reveal>
   )
