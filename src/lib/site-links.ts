@@ -9,6 +9,7 @@ export const SITE_LINKS: Record<
   | "getQuote"
   | "claimOffer"
   | "track"
+  | "support"
   | "login"
   | "getApp"
   | "googlePlay"
@@ -23,7 +24,9 @@ export const SITE_LINKS: Record<
   startFree: WHATSAPP_LINK,
   getQuote: getWhatsAppLink("Hi Moova, I'd like a delivery quote."),
   claimOffer: getWhatsAppLink("Hi Moova, I'd like to claim the beta offer with code WELCOME1."),
-  track: "/tracking",
+  track: "/customers#track",
+  /* The support line, as the footer shows it */
+  support: "tel:+255753156659",
   login: undefined,
   getApp: undefined,
   googlePlay: undefined,

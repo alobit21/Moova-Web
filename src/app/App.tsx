@@ -9,14 +9,14 @@ import { SiteFooter } from "@/components/layout/SiteFooter"
 import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
-/** Pages rebuilt from the revamp design. */
-const REVAMPED_PATHS = new Set(["/", "/sellers", "/riders"])
+/** Pages rebuilt from the revamp design, and the old tracking addresses that now lead to Customers. */
+const REVAMPED_PATHS = /^\/(sellers|riders|customers|track(ing)?(\/[^/]+)?)?\/?$/
 
 function App() {
   const location = useLocation()
   const standalone = /^\/(r|feedback|s|shop)\//.test(location.pathname)
   // The revamped pages carry their own header and use the new footer
-  const revamped = REVAMPED_PATHS.has(location.pathname)
+  const revamped = REVAMPED_PATHS.test(location.pathname)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   useEffect(() => {

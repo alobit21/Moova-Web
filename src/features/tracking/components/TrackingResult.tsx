@@ -3,7 +3,7 @@ import { Maximize2, X, MapPin, Navigation, Clock } from "lucide-react"
 import brandLogo from "@/assets/logo/logo.png"
 import { TrackingResultPanel } from "@/features/tracking/components/TrackingResultPanel"
 import type { TrackingResult as TrackingResultType } from "@/features/tracking/types/tracking.types"
-import { TrackingMap } from "./TrackingMapPlaceholder"
+import { TrackingMap } from "@/features/customers/components/TrackingMap"
 import { Badge } from "@/components/ui/badge"
 
 export function TrackingResult({ result }: { result: TrackingResultType }) {

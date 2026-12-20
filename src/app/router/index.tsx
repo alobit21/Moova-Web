@@ -1,5 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom"
-import { TrackingPage } from "@/features/tracking/pages/TrackingPage"
+import { Routes, Route, Navigate, useParams, useSearchParams } from "react-router-dom"
 import { Landing } from "./Landing"
 import { NotFoundPage } from "@/features/misc/pages/NotFoundPage"
 import { RatePage } from "@/features/rating/pages/RatePage"
@@ -10,6 +9,8 @@ import { PrivacyPage } from "@/features/legal/pages/PrivacyPage"
 import { DeleteAccountPage } from "@/features/legal/pages/DeleteAccountPage"
 import { SellersPage } from "@/features/sellers/pages/SellersPage"
 import { RidersPage } from "@/features/riders/pages/RidersPage"
+import { CustomersPage } from "@/features/customers/pages/CustomersPage"
+import { TRACKING_NUMBER_PARAM } from "@/features/customers/lib/parcel"
 
 export function AppRoutes() {
   return (
@@ -17,10 +18,12 @@ export function AppRoutes() {
       <Route path="/" element={<Landing />} />
       <Route path="/sellers" element={<SellersPage />} />
       <Route path="/riders" element={<RidersPage />} />
-      <Route path="/tracking" element={<TrackingPage />} />
-      <Route path="/track" element={<TrackingPage />} />
-      <Route path="/track/:orderNumber" element={<TrackingPage />} />
-      <Route path="/tracking/:orderNumber" element={<TrackingPage />} />
+      <Route path="/customers" element={<CustomersPage />} />
+      {/* The tracking addresses already sent in SMS lead to Customers, which tracks the number in them */}
+      <Route path="/tracking" element={<ToCustomers />} />
+      <Route path="/track" element={<ToCustomers />} />
+      <Route path="/track/:orderNumber" element={<ToCustomers />} />
+      <Route path="/tracking/:orderNumber" element={<ToCustomers />} />
       <Route path="/rate/:token" element={<RatePage />} />
       {/* The short link in the thank-you message; /feedback/:code keeps the links already sent working */}
       <Route path="/r/:code" element={<ReviewPage />} />
@@ -36,4 +39,13 @@ export function AppRoutes() {
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
+}
+
+/** Sends an old tracking address to Customers, keeping the number from its path or its query. */
+function ToCustomers() {
+  const { orderNumber } = useParams()
+  const [searchParams] = useSearchParams()
+  const number = orderNumber ?? searchParams.get(TRACKING_NUMBER_PARAM)
+  const to = number ? `/customers?${new URLSearchParams({ [TRACKING_NUMBER_PARAM]: number })}` : "/customers"
+  return <Navigate to={to} replace />
 }
