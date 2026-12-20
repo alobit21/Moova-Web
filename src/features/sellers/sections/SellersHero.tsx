@@ -2,12 +2,13 @@ import type { CSSProperties } from "react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
 import { StoreBadge } from "@/components/brand/StoreBadge"
+import { StageWindow } from "@/components/layout/StageWindow"
 import { useFitScale } from "@/hooks/useFitScale"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { SITE_LINKS } from "@/lib/site-links"
 import { HeroScene } from "../components/HeroScene"
 import { ParkedRider } from "@/components/brand/ParkedRider"
-import { SCENE_RIDER, STAGE } from "../data/hero"
+import { SCENE_RIDER, SCENE_VIEWS, STAGE } from "../data/hero"
 
 /** From md (768px) the hero is the design's stage; below it the text reflows. */
 const STAGE_FROM_PX = 768
@@ -29,7 +30,7 @@ const SCENE_FLOAT_DELAY_MS = revealDelay(ORDER.scene) + 1200 + ORDER.scene * 80
 
 /**
  * The Sellers hero. From md up it is the design's 1440 x 1002 stage, scaled down as a whole to fit
- * narrower screens; below md the text stacks over the road and the scene is left out.
+ * narrower screens; below md the text stacks over the road, with the scene in two parts under it.
  */
 export function SellersHero() {
   const [sectionRef, fit] = useFitScale<HTMLElement>(STAGE.width, STAGE_FROM_PX)
@@ -86,6 +87,19 @@ export function SellersHero() {
               Free to start · first delivery on us
             </p>
           </Reveal>
+        </div>
+
+        <div className="-mx-5 mt-10 grid gap-6 md:hidden">
+          <StageWindow stage={STAGE} view={SCENE_VIEWS.start}>
+            <Reveal variant="hero" delay={revealDelay(ORDER.scene)} className="absolute inset-0">
+              <HeroScene floatDelay={SCENE_FLOAT_DELAY_MS} />
+            </Reveal>
+          </StageWindow>
+          <StageWindow stage={STAGE} view={SCENE_VIEWS.end} aria-hidden>
+            <Reveal variant="hero" delay={revealDelay(ORDER.scene)} className="absolute inset-0">
+              <HeroScene floatDelay={SCENE_FLOAT_DELAY_MS} />
+            </Reveal>
+          </StageWindow>
         </div>
 
         <Reveal

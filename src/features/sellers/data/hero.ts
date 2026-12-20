@@ -82,5 +82,14 @@ export const SCENE_ROUTES = [
   "M875 781 Q862 825 845 890",
 ]
 
+/**
+ * On phones the scene cannot sit around the text, so it is shown under it in two parts: the post and
+ * the buyers' DMs (steps 1 and 2), then the WhatsApp close and the hand-off to Moova (steps 3 and 4).
+ */
+export const SCENE_VIEWS = {
+  start: { left: 50, top: 95, width: 400, height: 680 },
+  end: { left: 780, top: 535, width: 590, height: 470 },
+} as const
+
 /** The rider waiting on the road: left edge and width on the stage, standing on the road's top. */
 export const SCENE_RIDER = { left: 590, width: 255, bottom: 55.5 } as const

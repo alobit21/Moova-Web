@@ -86,7 +86,7 @@ function StepSlide({ step, index, current, fillRef, onSelect }: StepSlideProps) 
       </div>
 
       {/* The phone panel is drawn at its design size from 1440 and scaled down below it */}
-      <div className="hidden h-[600px] w-[420px] place-items-center rounded-[32px] bg-surface-merchant lg:grid lg:[zoom:0.75] xl:[zoom:0.88] design:[zoom:1]">
+      <div className="grid h-[600px] w-[420px] place-items-center justify-self-center rounded-[32px] bg-surface-merchant [zoom:0.6] min-[440px]:[zoom:0.7] sm:[zoom:1] lg:justify-self-auto lg:[zoom:0.75] xl:[zoom:0.88] design:[zoom:1]">
         <PhoneFrame src={step.screen} alt={step.screenAlt} width={STEP_SCREEN_WIDTH} />
       </div>
     </div>

@@ -34,7 +34,7 @@ export function SellersCta() {
         </div>
 
         {/* Drawn at its design size from 1440; smaller laptops get a slightly smaller phone */}
-        <Reveal delay={revealDelay(1)} className="hidden lg:block lg:pt-12 lg:[zoom:0.86] xl:[zoom:0.94] design:[zoom:1]">
+        <Reveal delay={revealDelay(1)} className="justify-self-center lg:justify-self-auto lg:pt-12 lg:[zoom:0.86] xl:[zoom:0.94] design:[zoom:1]">
           <PhoneFrame src={dashboard} alt="The Moova Merchant dashboard with today's deliveries" width={SCREEN_WIDTH} />
         </Reveal>
       </div>
