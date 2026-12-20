@@ -5,6 +5,7 @@ import "aos/dist/aos.css"
 import { Header } from "@/components/layout/Header"
 import { AppRoutes } from "@/app/router"
 import { Footer } from "@/features/landing/sections/Footer"
+import { SiteFooter } from "@/components/layout/SiteFooter"
 import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
@@ -14,7 +15,7 @@ const REVAMPED_PATHS = new Set(["/", "/sellers"])
 function App() {
   const location = useLocation()
   const standalone = /^\/(r|feedback|s|shop)\//.test(location.pathname)
-  // The revamped pages carry their own header
+  // The revamped pages carry their own header and use the new footer
   const revamped = REVAMPED_PATHS.has(location.pathname)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
@@ -64,7 +65,7 @@ function App() {
       {/* The review page is a page of its own (private link from a message): no site navigation around it */}
       {!standalone && !revamped && <Header />}
       <AppRoutes />
-      {!standalone && <Footer />}
+      {!standalone && (revamped ? <SiteFooter /> : <Footer />)}
       {!standalone && <ScrollControls />}
     </div>
   )

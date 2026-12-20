@@ -7,10 +7,22 @@ type SmartLinkProps = Omit<ComponentProps<"a">, "href"> & {
   href: string | undefined
 }
 
-/** One link for every href: router navigation inside the site, a new tab outside it, plain text with none. */
+/**
+ * One link for every href: router navigation inside the site, a new tab outside it, the dialer or mail
+ * app for tel: and mailto:, plain text with none.
+ */
 export function SmartLink({ href, children, ...rest }: SmartLinkProps) {
   if (!href) {
     return <span {...(rest as ComponentProps<"span">)}>{children}</span>
+  }
+
+  // Phone and mail links open the dialer or the mail app in place
+  if (/^(tel|mailto):/.test(href)) {
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    )
   }
 
   if (isExternalHref(href)) {
