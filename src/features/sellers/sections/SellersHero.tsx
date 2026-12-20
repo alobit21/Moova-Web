@@ -63,7 +63,7 @@ export function SellersHero() {
           <div ref={headlineRef} className="mt-[21.5px]">
             <Reveal variant="hero" delay={revealDelay(ORDER.headline)}>
               {/* The design sets this headline on a 73px line */}
-              <h1 className="text-mobile-hero font-bold text-white md:text-display-h1 md:leading-[73px]">
+              <h1 className="text-mobile-hero font-bold text-white md:text-display-h1 md:leading-[1.015]">
                 <span className="md:block">Grow your online</span> business.
               </h1>
             </Reveal>

@@ -3,7 +3,14 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { FeatureChips } from "@/components/sections/FeatureChips"
 import { SITE_LINKS } from "@/lib/site-links"
+import { SellersCta } from "../sections/SellersCta"
+import { SellersFaq } from "../sections/SellersFaq"
+import { SellersFeatures } from "../sections/SellersFeatures"
 import { SellersHero } from "../sections/SellersHero"
+import { SellersMoovaLink } from "../sections/SellersMoovaLink"
+import { SellersMoreTools } from "../sections/SellersMoreTools"
+import { SellersSteps } from "../sections/SellersSteps"
+import { SellersTestimonials } from "../sections/SellersTestimonials"
 
 /** The audience pages draw their header 25px under the announcement bar (Home leaves 48px). */
 const HEADER_OFFSET_PX = 25
@@ -18,6 +25,13 @@ export function SellersPage() {
       <SellersHero />
       <main>
         <FeatureChips tone="ink" />
+        <SellersFeatures />
+        <SellersSteps />
+        <SellersMoovaLink />
+        <SellersMoreTools />
+        <SellersTestimonials />
+        <SellersCta />
+        <SellersFaq />
       </main>
     </>
   )

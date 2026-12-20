@@ -1,0 +1,50 @@
+import { Accordion } from "@base-ui/react/accordion"
+import { ChevronDown, MessageSquare } from "lucide-react"
+import { Reveal } from "@/components/animation/Reveal"
+import { revealDelay } from "@/components/animation/reveal-timing"
+import { PillButton } from "@/components/brand/PillButton"
+import { SectionIntro } from "@/components/sections/SectionIntro"
+import { SELLER_FAQS } from "../data/content"
+
+/** Where "Contact our team" leads: there is no contact page yet. */
+const CONTACT_HREF: string | undefined = undefined
+
+/** "Seller questions.": one answer open at a time, the first to start with. */
+export function SellersFaq() {
+  return (
+    <section aria-labelledby="seller-faq" className="bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20">
+      <div className="mx-auto grid max-w-page gap-10 lg:grid-cols-[minmax(280px,1fr)_minmax(0,780px)]">
+        <div>
+          <SectionIntro eyebrow="Seller FAQs" title={<span id="seller-faq">Seller questions.</span>} />
+          <Reveal delay={revealDelay(1)} className="mt-6">
+            <PillButton href={CONTACT_HREF} variant="secondary" size="md" className="h-11">
+              Contact our team <MessageSquare className="size-5" aria-hidden />
+            </PillButton>
+          </Reveal>
+        </div>
+
+        <Accordion.Root defaultValue={[0]} className="flex flex-col gap-3 lg:pt-0.5">
+          {SELLER_FAQS.map(({ question, answer }, index) => (
+            <Reveal key={question} delay={revealDelay(index)}>
+              <Accordion.Item
+                value={index}
+                // Lifts with the ink shadow on hover and presses in, as the reference's FAQ rows do
+                className="rounded-[16px] border border-line bg-surface-muted transition-[translate,box-shadow,background-color] duration-[160ms] hover:-translate-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-0.5 active:shadow-none data-open:border-2 data-open:border-ink data-open:bg-white"
+              >
+                <Accordion.Header>
+                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left transition-[padding] duration-[450ms] data-panel-open:pb-3 text-heading-h4 leading-[30px] font-semibold text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-action">
+                    {question}
+                    <ChevronDown className="size-5 shrink-0 transition-transform duration-300 group-data-panel-open:rotate-180" aria-hidden />
+                  </Accordion.Trigger>
+                </Accordion.Header>
+                <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-[450ms] ease-[cubic-bezier(0.22,0.8,0.24,1)] data-ending-style:h-0 data-starting-style:h-0">
+                  <p className="px-6 pb-6 text-body text-ink-soft">{answer}</p>
+                </Accordion.Panel>
+              </Accordion.Item>
+            </Reveal>
+          ))}
+        </Accordion.Root>
+      </div>
+    </section>
+  )
+}

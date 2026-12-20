@@ -25,7 +25,7 @@ const twMerge = extendTailwindMerge({
         "label-sm",
         "eyebrow",
       ],
-      shadow: ["ink-sm", "ink", "ink-lg", "float"],
+      shadow: ["ink-sm", "ink", "ink-lg", "ink-panel", "float"],
       container: ["page"],
     },
   },
