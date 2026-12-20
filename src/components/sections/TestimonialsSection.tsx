@@ -2,25 +2,56 @@ import { Star } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
 import { SectionIntro } from "@/components/sections/SectionIntro"
-import { SELLER_TESTIMONIALS } from "../data/content"
+import { cn } from "@/lib/utils"
+
+/** A customer's words on an audience page. */
+export interface Testimonial {
+  quote: string
+  name: string
+  initials: string
+  role: string
+}
+
+interface TestimonialsSectionProps {
+  /** Id of the heading, which names the section */
+  id: string
+  eyebrow: string
+  title: string
+  description?: string
+  items: Testimonial[]
+  /** Tailwind background class of the cards */
+  cardTone: string
+  /** Overrides for the heading (see SectionIntro) */
+  titleClassName?: string
+}
 
 const STARS = 5
 
-/** "Sellers who deliver with proof.": three sellers in their own words. */
-export function SellersTestimonials() {
+/** Three five-star quotes on cream, under a centred intro. */
+export function TestimonialsSection({
+  id,
+  eyebrow,
+  title,
+  description,
+  items,
+  cardTone,
+  titleClassName,
+}: TestimonialsSectionProps) {
   return (
-    <section aria-labelledby="seller-testimonials" className="bg-cream px-5 pt-[118px] pb-[120px] md:px-10 xl:px-20">
+    <section aria-labelledby={id} className="bg-cream px-5 pt-[118px] pb-[120px] md:px-10 xl:px-20">
       <div className="mx-auto max-w-page">
         <SectionIntro
           align="center"
-          eyebrow="What sellers say"
-          title={<span id="seller-testimonials">Sellers who deliver with proof.</span>}
+          eyebrow={eyebrow}
+          title={<span id={id}>{title}</span>}
+          description={description}
+          titleClassName={titleClassName}
         />
 
         <ul className="mt-[63px] grid gap-6 md:grid-cols-3">
-          {SELLER_TESTIMONIALS.map(({ quote, name, initials, role }, index) => (
+          {items.map(({ quote, name, initials, role }, index) => (
             <Reveal as="li" key={name} delay={revealDelay(index)}>
-              <figure className="h-full rounded-[24px] border-2 border-ink bg-surface-merchant px-8 pt-[33px] pb-[32px] motion-lift">
+              <figure className={cn("h-full rounded-[24px] border-2 border-ink px-8 pt-[33px] pb-[32px] motion-lift", cardTone)}>
                 <div className="flex gap-1" role="img" aria-label={`${STARS} out of ${STARS} stars`}>
                   {Array.from({ length: STARS }, (_, star) => (
                     <Star key={star} className="size-[18px] fill-reward text-ink" strokeWidth={1.5} aria-hidden />

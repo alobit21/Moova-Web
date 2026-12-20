@@ -6,7 +6,7 @@ import { useFitScale } from "@/hooks/useFitScale"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { SITE_LINKS } from "@/lib/site-links"
 import { HeroScene } from "../components/HeroScene"
-import { ParkedRider } from "../components/ParkedRider"
+import { ParkedRider } from "@/components/brand/ParkedRider"
 import { SCENE_RIDER, STAGE } from "../data/hero"
 
 /** From md (768px) the hero is the design's stage; below it the text reflows. */

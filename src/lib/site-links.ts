@@ -5,7 +5,19 @@ import { getWhatsAppLink, WHATSAPP_LINK } from "@/api"
  * components render it as plain text rather than a dead link.
  */
 export const SITE_LINKS: Record<
-  "startFree" | "getQuote" | "claimOffer" | "track" | "login" | "getApp" | "googlePlay" | "appStore",
+  | "startFree"
+  | "getQuote"
+  | "claimOffer"
+  | "track"
+  | "login"
+  | "getApp"
+  | "googlePlay"
+  | "appStore"
+  | "contact"
+  | "joinAsRider"
+  | "riderTeam"
+  | "driverGooglePlay"
+  | "driverAppStore",
   string | undefined
 > = {
   startFree: WHATSAPP_LINK,
@@ -16,6 +28,13 @@ export const SITE_LINKS: Record<
   getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
+  /* No contact page yet */
+  contact: undefined,
+  /* The Moova Driver app, for riders. "Join as rider" leads to the Riders page's closing card. */
+  joinAsRider: "#rider-cta",
+  riderTeam: undefined,
+  driverGooglePlay: undefined,
+  driverAppStore: undefined,
 }
 
 export interface NavLink {

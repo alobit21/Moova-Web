@@ -16,13 +16,23 @@ interface SectionIntroProps {
   tone?: keyof typeof TONES
   align?: "left" | "center"
   className?: string
+  /** Overrides for the heading, e.g. its line height where a design sets it differently */
+  titleClassName?: string
 }
 
 /**
  * A section's eyebrow, heading and lead line. It rises in once, then fills in from left to right as
  * it scrolls up the screen (the reference's text-fill headings).
  */
-export function SectionIntro({ eyebrow, title, description, tone = "light", align = "left", className }: SectionIntroProps) {
+export function SectionIntro({
+  eyebrow,
+  title,
+  description,
+  tone = "light",
+  align = "left",
+  className,
+  titleClassName,
+}: SectionIntroProps) {
   const fillRef = useTextFill<HTMLDivElement>()
   const colors = TONES[tone]
 
@@ -30,7 +40,7 @@ export function SectionIntro({ eyebrow, title, description, tone = "light", alig
     <Reveal className={className}>
       <div ref={fillRef} className={cn("text-fill", align === "center" && "text-center")}>
         <p className={cn("text-eyebrow font-bold uppercase", colors.eyebrow)}>{eyebrow}</p>
-        <h2 className={cn("mt-[13px] text-mobile-h2 font-bold md:text-heading-h2 md:leading-[1.04]", colors.title)}>{title}</h2>
+        <h2 className={cn("mt-[13px] text-mobile-h2 font-bold md:text-heading-h2 md:leading-[1.04]", colors.title, titleClassName)}>{title}</h2>
         {description && <p className={cn("mt-3 text-body-lg", colors.description)}>{description}</p>}
       </div>
     </Reveal>

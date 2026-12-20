@@ -1,16 +1,17 @@
 import { SEO } from "@/components/seo/SEO"
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar"
 import { SiteHeader } from "@/components/layout/SiteHeader"
+import { FaqSection } from "@/components/sections/FaqSection"
 import { FeatureChips } from "@/components/sections/FeatureChips"
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection"
 import { SITE_LINKS } from "@/lib/site-links"
+import { SELLER_FAQS, SELLER_TESTIMONIALS } from "../data/content"
 import { SellersCta } from "../sections/SellersCta"
-import { SellersFaq } from "../sections/SellersFaq"
 import { SellersFeatures } from "../sections/SellersFeatures"
 import { SellersHero } from "../sections/SellersHero"
 import { SellersMoovaLink } from "../sections/SellersMoovaLink"
 import { SellersMoreTools } from "../sections/SellersMoreTools"
 import { SellersSteps } from "../sections/SellersSteps"
-import { SellersTestimonials } from "../sections/SellersTestimonials"
 
 /** The audience pages draw their header 25px under the announcement bar (Home leaves 48px). */
 const HEADER_OFFSET_PX = 25
@@ -29,9 +30,21 @@ export function SellersPage() {
         <SellersSteps />
         <SellersMoovaLink />
         <SellersMoreTools />
-        <SellersTestimonials />
+        <TestimonialsSection
+          id="seller-testimonials"
+          eyebrow="What sellers say"
+          title="Sellers who deliver with proof."
+          items={SELLER_TESTIMONIALS}
+          cardTone="bg-surface-merchant"
+        />
         <SellersCta />
-        <SellersFaq />
+        <FaqSection
+          titleId="seller-faq"
+          eyebrow="Seller FAQs"
+          title="Seller questions."
+          items={SELLER_FAQS}
+          contact={{ label: "Contact our team", href: SITE_LINKS.contact }}
+        />
       </main>
     </>
   )

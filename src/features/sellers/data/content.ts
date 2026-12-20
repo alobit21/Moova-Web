@@ -1,4 +1,6 @@
 import { Bike, MessageSquare, Repeat, type LucideIcon } from "lucide-react"
+import type { Faq } from "@/components/sections/FaqSection"
+import type { Testimonial } from "@/components/sections/TestimonialsSection"
 
 /** What a Moova Link shows buyers (the Moova Link section's checklist). */
 export const MOOVA_LINK_POINTS = [
@@ -42,15 +44,7 @@ export const SELLER_TOOLS: SellerTool[] = [
   },
 ]
 
-/** A seller's words in "Sellers who deliver with proof.". */
-export interface SellerTestimonial {
-  quote: string
-  name: string
-  initials: string
-  role: string
-}
-
-export const SELLER_TESTIMONIALS: SellerTestimonial[] = [
+export const SELLER_TESTIMONIALS: Testimonial[] = [
   {
     quote: "With Moova, I don't stop what I'm doing to manage deliveries. Their riders come straight to my shop.",
     name: "Tuliza Ngozi",
@@ -72,7 +66,7 @@ export const SELLER_TESTIMONIALS: SellerTestimonial[] = [
 ]
 
 /** The seller FAQs; the first one starts open, as in the design. */
-export const SELLER_FAQS = [
+export const SELLER_FAQS: Faq[] = [
   {
     question: "How do I start selling with Moova?",
     answer:

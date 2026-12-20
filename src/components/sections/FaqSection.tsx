@@ -4,27 +4,41 @@ import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
 import { PillButton } from "@/components/brand/PillButton"
 import { SectionIntro } from "@/components/sections/SectionIntro"
-import { SELLER_FAQS } from "../data/content"
 
-/** Where "Contact our team" leads: there is no contact page yet. */
-const CONTACT_HREF: string | undefined = undefined
+/** A question and its answer. */
+export interface Faq {
+  question: string
+  answer: string
+}
 
-/** "Seller questions.": one answer open at a time, the first to start with. */
-export function SellersFaq() {
+interface FaqSectionProps {
+  /** Id of the section, also the target of links to it */
+  id?: string
+  /** Id of the heading, which names the section */
+  titleId: string
+  eyebrow: string
+  title: string
+  items: Faq[]
+  /** The button under the heading. Without an href it shows but leads nowhere yet. */
+  contact: { label: string; href: string | undefined }
+}
+
+/** The questions on the right, one answer open at a time and the first to start with. */
+export function FaqSection({ id, titleId, eyebrow, title, items, contact }: FaqSectionProps) {
   return (
-    <section aria-labelledby="seller-faq" className="bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20">
+    <section id={id} aria-labelledby={titleId} className="bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20">
       <div className="mx-auto grid max-w-page gap-10 lg:grid-cols-[minmax(280px,1fr)_minmax(0,780px)]">
         <div>
-          <SectionIntro eyebrow="Seller FAQs" title={<span id="seller-faq">Seller questions.</span>} />
+          <SectionIntro eyebrow={eyebrow} title={<span id={titleId}>{title}</span>} />
           <Reveal delay={revealDelay(1)} className="mt-6">
-            <PillButton href={CONTACT_HREF} variant="secondary" size="md" className="h-11">
-              Contact our team <MessageSquare className="size-5" aria-hidden />
+            <PillButton href={contact.href} variant="secondary" size="md" className="h-11">
+              {contact.label} <MessageSquare className="size-5" aria-hidden />
             </PillButton>
           </Reveal>
         </div>
 
         <Accordion.Root defaultValue={[0]} className="flex flex-col gap-3 lg:pt-0.5">
-          {SELLER_FAQS.map(({ question, answer }, index) => (
+          {items.map(({ question, answer }, index) => (
             <Reveal key={question} delay={revealDelay(index)}>
               <Accordion.Item
                 value={index}
