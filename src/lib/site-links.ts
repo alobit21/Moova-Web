@@ -11,6 +11,7 @@ export const SITE_LINKS: Record<
   | "startFree"
   | "getQuote"
   | "claimOffer"
+  | "notifyTemplates"
   | "track"
   | "support"
   | "login"
@@ -31,6 +32,7 @@ export const SITE_LINKS: Record<
   startFree: WHATSAPP_LINK,
   getQuote: getWhatsAppLink("Hi Moova, I'd like a delivery quote."),
   claimOffer: getWhatsAppLink("Hi Moova, I'd like to claim the beta offer with code WELCOME1."),
+  notifyTemplates: getWhatsAppLink("Hi Moova, notify me when Moova Link templates launch."),
   track: "/customers#track",
   support: SUPPORT_PHONE,
   login: undefined,

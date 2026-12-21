@@ -15,8 +15,8 @@ interface AutoRailProps {
   /** The gap between the items, also kept between the two copies of the row. */
   gap: number
   className?: string
-  /** Space before the first item. */
-  paddingLeft?: number
+  /** Space before the first item: px, or any CSS length (e.g. to line up with a centred column). */
+  paddingLeft?: number | string
   /** How long one full pass of the row takes, in ms (Home's marquees take 30s). */
   loopMs?: number
 }

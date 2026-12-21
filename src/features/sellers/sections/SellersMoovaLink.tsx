@@ -8,8 +8,8 @@ import { useScrollZoom } from "@/hooks/useScrollZoom"
 import moovaLinkPages from "@/assets/images/sellers/moova-link-pages.png"
 import { MOOVA_LINK_POINTS } from "../data/content"
 
-/** Where "Browse Moova Link templates" leads: there is no templates page yet. */
-const TEMPLATES_HREF: string | undefined = undefined
+/** Where "Browse Moova Link templates" leads: the templates part at the end of this page. */
+const TEMPLATES_HREF = "#templates"
 
 /** "Let your deliveries vouch for you.": the Moova Link, with the shop pages it makes. */
 export function SellersMoovaLink() {
