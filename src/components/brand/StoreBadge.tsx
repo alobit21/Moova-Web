@@ -10,7 +10,7 @@ const STORES = {
 
 /** dark: ink badge for light sections. light: white badge with the ink border, for blue and ink sections. */
 const storeBadge = cva(
-  "inline-flex items-center gap-3 rounded-xl px-5 motion-lift sm:px-6",
+  "inline-flex shrink-0 items-center gap-3 rounded-xl px-5 whitespace-nowrap motion-lift sm:px-6",
   {
     variants: {
       tone: {

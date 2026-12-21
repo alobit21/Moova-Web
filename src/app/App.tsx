@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useLocation } from "react-router-dom"
 import AOS from "aos"
 import "aos/dist/aos.css"
@@ -13,6 +13,9 @@ const PLAIN_HEADER_OFFSET_PX = 24
 
 /** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Customers. */
 const REVAMPED_PATHS = /^\/(sellers|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
+
+/** How long a page has to draw before the page scrolls to the section a link asked for. */
+const SECTION_SCROLL_DELAY_MS = 100
 
 function App() {
   const location = useLocation()
@@ -38,20 +41,22 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
+  // A link to a section of another page opens that page right at the section; within a page, it
+  // scrolls there smoothly. A page opened without a section starts at its top.
+  const lastPathRef = useRef<string | null>(null)
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "")
-      const element = document.getElementById(id)
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" })
-        }, 100)
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" })
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" })
+    const samePage = lastPathRef.current === location.pathname
+    lastPathRef.current = location.pathname
+    const behavior: ScrollBehavior = samePage ? "smooth" : "instant"
+    const section = location.hash ? document.getElementById(location.hash.slice(1)) : null
+
+    if (!section) {
+      window.scrollTo({ top: 0, behavior })
+      return
     }
+    // After the new page has drawn
+    const timer = setTimeout(() => section.scrollIntoView({ behavior }), SECTION_SCROLL_DELAY_MS)
+    return () => clearTimeout(timer)
   }, [location.pathname, location.hash])
 
   return (
