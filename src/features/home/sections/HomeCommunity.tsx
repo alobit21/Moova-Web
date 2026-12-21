@@ -1,13 +1,11 @@
 import { ArrowRight } from "lucide-react"
+import { INSTAGRAM_LINK } from "@/api"
 import { AutoRail } from "@/components/animation/AutoRail"
 import { Reveal } from "@/components/animation/Reveal"
 import { SmartLink } from "@/components/brand/SmartLink"
 import { SectionIntro } from "@/components/sections/SectionIntro"
 import { cn } from "@/lib/utils"
 import { COMMUNITY_POSTS, HOME_MARQUEE_MS, ROLE_TONES, type CommunityPost } from "../data/content"
-
-/** Moova's Instagram: not given yet, so "Follow @moova_hq" shows without a link. */
-const INSTAGRAM_HREF: string | undefined = undefined
 
 /** "From the community": moments from sellers, buyers and riders, scrolling by on their own. */
 export function HomeCommunity() {
@@ -23,7 +21,7 @@ export function HomeCommunity() {
         />
         <Reveal>
           <SmartLink
-            href={INSTAGRAM_HREF}
+            href={INSTAGRAM_LINK}
             className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-label font-semibold text-brand-primary motion-press"
           >
             Follow @moova_hq <ArrowRight className="size-5" aria-hidden />
