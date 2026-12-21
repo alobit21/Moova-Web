@@ -3,7 +3,7 @@ import evBike from "@/assets/images/driver/EV Bike.png"
 import { revealDelay } from "@/components/animation/reveal-timing"
 import { useInView } from "@/hooks/useInView"
 import { cn } from "@/lib/utils"
-import { SKYLINE, type Building, type BuildingTone } from "../data/hero"
+import { HOME_CITY, SKYLINE, type Building, type BuildingColors } from "./city-skyline"
 
 /* Design coordinates: a 1440 x 200 strip, buildings standing on the road at y = 150. */
 const VIEW_W = 1440
@@ -13,10 +13,12 @@ const WINDOW = { width: 12, height: 14, stepX: 26, stepY: 28, top: 16 }
 /** Where the rider stops to drop off, as a share of the road (from the reference site). */
 const RIDER_STOP = "56.94%"
 
-const TONES: Record<BuildingTone, { body: string; window: string }> = {
-  light: { body: "var(--color-surface-merchant-strong)", window: "var(--color-surface-merchant-strong)" },
-  white: { body: "#FFFFFF", window: "#FFFFFF" },
-  blue: { body: "var(--color-action)", window: "#FFFFFF" },
+interface CityRoadProps {
+  /** One colour set per building of the skyline */
+  colors?: BuildingColors[]
+  /** The tarmac: brand blue on Home, ink on Company */
+  road?: string
+  className?: string
 }
 
 /**
@@ -24,7 +26,7 @@ const TONES: Record<BuildingTone, { body: string; window: string }> = {
  * sides on narrow screens; from 1440px up it grows with the page. Buildings rise from left to right
  * when the road comes into view.
  */
-export function CityRoad({ className }: { className?: string }) {
+export function CityRoad({ colors = HOME_CITY, road = "var(--color-brand-primary)", className }: CityRoadProps) {
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.12 })
 
   return (
@@ -41,10 +43,16 @@ export function CityRoad({ className }: { className?: string }) {
         </defs>
 
         {SKYLINE.map((building, index) => (
-          <BuildingShape key={building.x} building={building} shown={inView} delay={revealDelay(index)} />
+          <BuildingShape
+            key={building.x}
+            building={building}
+            colors={colors[index]}
+            shown={inView}
+            delay={revealDelay(index)}
+          />
         ))}
 
-        <rect y={GROUND_Y} width={VIEW_W} height={VIEW_H - GROUND_Y} fill="var(--color-brand-primary)" />
+        <rect y={GROUND_Y} width={VIEW_W} height={VIEW_H - GROUND_Y} fill={road} />
         <rect y={GROUND_Y} width={VIEW_W} height={VIEW_H - GROUND_Y} fill="url(#road-dash)" />
       </svg>
 
@@ -72,9 +80,15 @@ function Rider() {
   )
 }
 
-function BuildingShape({ building, shown, delay }: { building: Building; shown: boolean; delay: number }) {
-  const { x, width, height, cols, rows, tone } = building
-  const colors = TONES[tone]
+interface BuildingShapeProps {
+  building: Building
+  colors: BuildingColors
+  shown: boolean
+  delay: number
+}
+
+function BuildingShape({ building, colors, shown, delay }: BuildingShapeProps) {
+  const { x, width, height, cols, rows } = building
   const top = GROUND_Y - height
   const gridWidth = cols * WINDOW.stepX - (WINDOW.stepX - WINDOW.width)
   const firstX = x + (width - gridWidth) / 2

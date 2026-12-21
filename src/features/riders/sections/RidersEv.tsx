@@ -1,22 +1,15 @@
 import { Bike } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
-import { revealDelay } from "@/components/animation/reveal-timing"
-import { ParkedRider } from "@/components/brand/ParkedRider"
 import { PillButton } from "@/components/brand/PillButton"
+import { EvCostPanel } from "@/components/sections/EvCostPanel"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
-import { EV_COSTS, EV_STATS } from "../data/content"
 
 /** "Join the EV bike waitlist" leads to the rider FAQs, where the rider team can be reached. */
 const WAITLIST_HREF = "#rider-faq"
 
-const FULL_COST = Math.max(...EV_COSTS.map((cost) => cost.amount))
-const formatTzs = (amount: number) => `TZS ${amount.toLocaleString("en-US")}`
-
 /** "Spend less on fuel. Keep more of every trip.": the EV bike, and what it costs to run next to fuel. */
 export function RidersEv() {
   const textRef = useScrollZoom<HTMLDivElement>()
-  const bikeRef = useScrollZoom<HTMLDivElement>()
-  const cardRef = useScrollZoom<HTMLDivElement>()
 
   return (
     <section aria-labelledby="rider-ev" className="overflow-hidden bg-surface-buyer px-5 pt-[118px] pb-[120px] md:px-10 xl:px-20">
@@ -42,58 +35,8 @@ export function RidersEv() {
           </Reveal>
         </div>
 
-        <div>
-          <div ref={bikeRef} className="relative z-10 mx-auto -mb-1.5 w-full max-w-[520px] lg:ml-[22px]">
-            <Reveal delay={revealDelay(1)}>
-              <ParkedRider />
-            </Reveal>
-          </div>
-
-          <div ref={cardRef}>
-            <Reveal delay={revealDelay(2)}>
-              <CostCard />
-            </Reveal>
-          </div>
-        </div>
+        <EvCostPanel />
       </div>
     </section>
-  )
-}
-
-/** Operating cost per bike and month, fuel against EV, and what one charge gives. */
-function CostCard() {
-  return (
-    <div className="rounded-[28px] border-2 border-ink bg-white px-5 pt-[37px] pb-8 sm:px-8">
-      <p className="flex items-center gap-3 text-label font-semibold text-ink">
-        <Bike className="size-6 text-trust-strong" aria-hidden />
-        Operating cost per bike / month
-      </p>
-
-      <dl className="mt-[26px] flex flex-col gap-6">
-        {EV_COSTS.map(({ label, amount, bar }) => (
-          <div key={label}>
-            <div className="flex items-end justify-between">
-              <dt className="text-body text-ink-soft">{label}</dt>
-              <dd className="text-heading-h4 font-bold text-ink">{formatTzs(amount)}</dd>
-            </div>
-            <div className="mt-2 h-4 overflow-hidden rounded-full bg-surface-muted">
-              <div
-                className={`h-full rounded-full border-2 border-ink ${bar}`}
-                style={{ width: `${(amount / FULL_COST) * 100}%` }}
-              />
-            </div>
-          </div>
-        ))}
-      </dl>
-
-      <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-        {EV_STATS.map(({ value, label }) => (
-          <li key={label} className="rounded-[16px] bg-surface-buyer px-3 pt-[15px] pb-[15px] sm:px-4">
-            <span className="block text-[22px] leading-[1.15] font-bold tracking-[-0.03em] whitespace-nowrap text-trust-strong sm:text-[32px]">{value}</span>
-            <span className="mt-1.5 block text-body-sm text-ink-soft">{label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }

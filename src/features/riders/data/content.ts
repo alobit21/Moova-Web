@@ -41,18 +41,6 @@ export const RIDER_REASONS: RiderReason[] = [
   },
 ]
 
-/** The monthly running cost bars of the EV card: the fuel bike is the full bar. */
-export const EV_COSTS = [
-  { label: "Fuel motorcycle", amount: 105_000, bar: "bg-energy" },
-  { label: "Moova EV bike", amount: 30_000, bar: "bg-trust" },
-]
-
-export const EV_STATS = [
-  { value: "150 km", label: "range per day" },
-  { value: "3 days", label: "per full charge" },
-  { value: "0", label: "fuel stops" },
-]
-
 /** A step of Boda Wangu, the shop inviting the rider it already works with. */
 export interface BodaStep {
   who: string

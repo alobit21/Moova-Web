@@ -1,5 +1,8 @@
 import { getWhatsAppLink, WHATSAPP_LINK } from "@/api"
 
+/** The support line, as the footer shows it */
+const SUPPORT_PHONE = "tel:+255753156659"
+
 /**
  * Where the site's calls to action lead. A value left undefined has no destination yet:
  * components render it as plain text rather than a dead link.
@@ -15,6 +18,10 @@ export const SITE_LINKS: Record<
   | "googlePlay"
   | "appStore"
   | "contact"
+  | "careers"
+  | "shopLink"
+  | "verified"
+  | "faq"
   | "joinAsRider"
   | "riderTeam"
   | "driverGooglePlay"
@@ -25,14 +32,21 @@ export const SITE_LINKS: Record<
   getQuote: getWhatsAppLink("Hi Moova, I'd like a delivery quote."),
   claimOffer: getWhatsAppLink("Hi Moova, I'd like to claim the beta offer with code WELCOME1."),
   track: "/customers#track",
-  /* The support line, as the footer shows it */
-  support: "tel:+255753156659",
+  support: SUPPORT_PHONE,
   login: undefined,
   getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
-  /* No contact page yet */
-  contact: undefined,
+  /* No contact page yet: contacting the team calls the support line */
+  contact: SUPPORT_PHONE,
+  /* No careers page yet */
+  careers: undefined,
+  /* The Moova Link section of Sellers */
+  shopLink: "/sellers#moova-link",
+  /* Verified Purchase reviews: the rating section of Customers */
+  verified: "/customers#rate",
+  /* The FAQ section of Home */
+  faq: "/#faq",
   /* The Moova Driver app, for riders. "Join as rider" leads to the Riders page's closing card. */
   joinAsRider: "#rider-cta",
   riderTeam: undefined,

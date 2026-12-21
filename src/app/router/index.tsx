@@ -10,6 +10,7 @@ import { DeleteAccountPage } from "@/features/legal/pages/DeleteAccountPage"
 import { SellersPage } from "@/features/sellers/pages/SellersPage"
 import { RidersPage } from "@/features/riders/pages/RidersPage"
 import { CustomersPage } from "@/features/customers/pages/CustomersPage"
+import { CompanyPage } from "@/features/company/pages/CompanyPage"
 import { TRACKING_NUMBER_PARAM } from "@/features/customers/lib/parcel"
 
 export function AppRoutes() {
@@ -19,6 +20,7 @@ export function AppRoutes() {
       <Route path="/sellers" element={<SellersPage />} />
       <Route path="/riders" element={<RidersPage />} />
       <Route path="/customers" element={<CustomersPage />} />
+      <Route path="/company" element={<CompanyPage />} />
       {/* The tracking addresses already sent in SMS lead to Customers, which tracks the number in them */}
       <Route path="/tracking" element={<ToCustomers />} />
       <Route path="/track" element={<ToCustomers />} />

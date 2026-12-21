@@ -7,7 +7,7 @@ import { RATING_SCREENS } from "../data/content"
 /** "Rate it in one tap. Help the next buyer.": the rating link a buyer gets after delivery. */
 export function CustomersRate() {
   return (
-    <section aria-labelledby="rate-title" className="bg-surface-merchant px-5 py-16 md:px-10 md:py-24 xl:px-20">
+    <section id="rate" aria-labelledby="rate-title" className="bg-surface-merchant px-5 py-16 md:px-10 md:py-24 xl:px-20">
       <div className="mx-auto grid max-w-page grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
         <SectionIntro
           size="md"
