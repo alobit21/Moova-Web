@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { copyText } from "@/lib/copy-text"
 import type { ContactWay } from "../data/content"
 
 /** How long "Copied" shows before the note comes back. */
@@ -38,7 +39,7 @@ export function ContactWayCard({ way }: { way: ContactWay }) {
   return (
     <button
       type="button"
-      onClick={() => navigator.clipboard.writeText(value).then(() => setCopied(true))}
+      onClick={async () => setCopied(await copyText(value))}
       className={CARD}
     >
       {body}

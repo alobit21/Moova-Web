@@ -6,6 +6,7 @@ import { revealDelay } from "@/components/animation/reveal-timing"
 import { PillButton } from "@/components/brand/PillButton"
 import { LiveActivity } from "@/components/sections/LiveActivity"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
+import { copyText } from "@/lib/copy-text"
 
 /** How long "Link copied" shows on the button. */
 const COPIED_MS = 2000
@@ -79,7 +80,7 @@ function ShareButton() {
       await navigator.share({ title: document.title, url }).catch(() => {})
       return
     }
-    await navigator.clipboard.writeText(url)
+    if (!(await copyText(url))) return
     setCopied(true)
     window.clearTimeout(timerRef.current)
     timerRef.current = window.setTimeout(() => setCopied(false), COPIED_MS)
