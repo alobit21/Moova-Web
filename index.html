@@ -26,17 +26,6 @@
     <meta property="twitter:title" content="Moova | Reliable Delivery & Logistics" />
     <meta property="twitter:description" content="Moova offers seamless, real-time tracking and delivery solutions for your business and personal needs." />
     <meta property="twitter:image" content="/favicon.png" />
-    <script>
-      // Home opens light, the other themed pages (tracking, terms) dark, unless the visitor has picked one.
-      // Runs before paint so there is no flash. Keep the path list in step with isThemablePath in src/lib/theme.tsx.
-      (function () {
-        var path = location.pathname, pick = null;
-        try { pick = localStorage.getItem("moova-theme"); } catch (e) {}
-        if (pick !== "dark" && pick !== "light") pick = null;
-        var themable = /^\/(track(ing)?(\/.*)?|(terms-and-conditions|privacy-policy|delete-account)\/?)?$/.test(path);
-        if (themable && (pick || (path === "/" ? "light" : "dark")) === "dark") document.documentElement.classList.add("dark");
-      })();
-    </script>
     <style>
       @keyframes preloader-spin {
         to { transform: rotate(360deg); }
@@ -44,10 +33,6 @@
       .preloader-spinner {
         animation: preloader-spin 1.1s linear infinite;
       }
-      html.dark body { background-color: #0b1220; }
-      html.dark .app-preloader { background-color: #0b1220 !important; }
-      html.dark .app-preloader-title { color: #f1f5f9 !important; }
-      html.dark .app-preloader-text { color: #94a3b8 !important; }
     </style>
   </head>
   <body class="bg-slate-50">

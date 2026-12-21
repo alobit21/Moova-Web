@@ -2,21 +2,23 @@ import { useEffect, useState } from "react"
 import { useLocation } from "react-router-dom"
 import AOS from "aos"
 import "aos/dist/aos.css"
-import { Header } from "@/components/layout/Header"
 import { AppRoutes } from "@/app/router"
-import { Footer } from "@/features/landing/sections/Footer"
 import { SiteFooter } from "@/components/layout/SiteFooter"
+import { SiteHeader } from "@/components/layout/SiteHeader"
 import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
-/** Pages rebuilt from the revamp design, and the old tracking addresses that now lead to Customers. */
-const REVAMPED_PATHS = /^\/(sellers|riders|customers|track(ing)?(\/[^/]+)?)?\/?$/
+/** The default header sits 24px from the top of the page, as on Company. Like Sellers, it leaves out Log in: the legal pages open on blue. */
+const PLAIN_HEADER_OFFSET_PX = 24
+
+/** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Customers. */
+const REVAMPED_PATHS = /^\/(sellers|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
 
 function App() {
   const location = useLocation()
   const standalone = /^\/(r|feedback|s|shop)\//.test(location.pathname)
-  // The revamped pages carry their own header and use the new footer
-  const revamped = REVAMPED_PATHS.test(location.pathname)
+  // The revamp pages place their own header; the others (legal, rate, 404) get the default one
+  const ownHeader = REVAMPED_PATHS.test(location.pathname)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   useEffect(() => {
@@ -63,9 +65,9 @@ function App() {
         subtext="Turn every first delivery into a reason for customers to come back."
       />
       {/* The review page is a page of its own (private link from a message): no site navigation around it */}
-      {!standalone && !revamped && <Header />}
+      {!standalone && !ownHeader && <SiteHeader offset={PLAIN_HEADER_OFFSET_PX} showLogin={false} />}
       <AppRoutes />
-      {!standalone && (revamped ? <SiteFooter /> : <Footer />)}
+      {!standalone && <SiteFooter />}
       {!standalone && <ScrollControls />}
     </div>
   )

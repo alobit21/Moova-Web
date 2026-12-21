@@ -5,7 +5,7 @@ export function NotFoundPage() {
   return (
     <>
       <SEO title="Moova | Page Not Found" description="The page you are looking for does not exist." />
-      <div className="flex min-h-[70vh] flex-col items-center justify-center text-center px-4">
+      <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 pt-28 text-center">
         <h1 className="text-6xl sm:text-7xl font-bold text-[#2648A6] mb-4">404</h1>
         <h2 className="text-2xl sm:text-3xl font-semibold mb-6">Page Not Found</h2>
         <p className="text-muted-foreground mb-8 max-w-md">

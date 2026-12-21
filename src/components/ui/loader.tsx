@@ -131,8 +131,8 @@ export function Loader({
   const containerClasses = cn(
     "flex flex-col items-center justify-center text-center transition-all duration-300 ease-out",
     fadeIn ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none",
-    fullScreen && "fixed inset-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md p-6",
-    overlay && "absolute inset-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm rounded-2xl p-6",
+    fullScreen && "fixed inset-0 z-50 bg-white/90 backdrop-blur-md p-6",
+    overlay && "absolute inset-0 z-40 bg-white/85 backdrop-blur-sm rounded-2xl p-6",
     !fullScreen && !overlay && "py-8 px-4",
     className
   )
@@ -144,14 +144,14 @@ export function Loader({
 
       {/* Main Text Heading */}
       {text && (
-        <h3 className="mt-4 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight max-w-md">
+        <h3 className="mt-4 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight max-w-md">
           {text}
         </h3>
       )}
 
       {/* Subtext Paragraph */}
       {subtext && (
-        <p className="mt-3 text-sm sm:text-base font-normal text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base font-normal text-slate-500 max-w-md leading-relaxed">
           {subtext}
         </p>
       )}
