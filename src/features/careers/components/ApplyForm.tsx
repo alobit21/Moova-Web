@@ -70,7 +70,7 @@ export function ApplyForm({ role, onRoleChange }: ApplyFormProps) {
             className={cn(FIELD_CLASS, "h-14")}
           />
         </Field>
-        <Field label="CV (optional)" wide>
+        <Field label="CV" wide>
           <CvByEmail role={role} />
         </Field>
         <Field id="apply-why" label="Why Moova?" wide>
