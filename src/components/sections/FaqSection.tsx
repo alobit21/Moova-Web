@@ -19,6 +19,8 @@ interface FaqSectionProps {
   titleId: string
   eyebrow: string
   title: string
+  /** The line under the heading */
+  description?: string
   items: Faq[]
   /** The button under the heading, with its icon (a message by default). Without an href it shows but leads nowhere yet. */
   contact: { label: string; href: string | undefined; icon?: LucideIcon }
@@ -29,14 +31,14 @@ interface FaqSectionProps {
 }
 
 /** The questions on the right, one answer open at a time and the first to start with. */
-export function FaqSection({ id, titleId, eyebrow, title, items, contact, size = "lg", className }: FaqSectionProps) {
+export function FaqSection({ id, titleId, eyebrow, title, description, items, contact, size = "lg", className }: FaqSectionProps) {
   const ContactIcon = contact.icon ?? MessageSquare
 
   return (
     <section id={id} aria-labelledby={titleId} className={cn("bg-white px-5 pt-[120px] pb-[120px] md:px-10 xl:px-20", className)}>
       <div className="mx-auto grid max-w-page gap-10 lg:grid-cols-[minmax(280px,1fr)_minmax(0,780px)]">
         <div>
-          <SectionIntro size={size} eyebrow={eyebrow} title={<span id={titleId}>{title}</span>} />
+          <SectionIntro size={size} eyebrow={eyebrow} title={<span id={titleId}>{title}</span>} description={description} />
           <Reveal delay={revealDelay(1)} className="mt-6">
             <PillButton href={contact.href} variant="secondary" size="md" className="h-11">
               {contact.label} <ContactIcon className="size-5" aria-hidden />

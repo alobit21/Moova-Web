@@ -1,6 +1,7 @@
-import { Loader, MessageSquare, Phone, Star, type LucideIcon } from "lucide-react"
+import { MessageSquare, Phone, Star, type LucideIcon } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
+import { LoaderIcon } from "@/components/brand/LoaderIcon"
 import { cn } from "@/lib/utils"
 
 interface FeatureChip {
@@ -12,7 +13,7 @@ const FEATURE_CHIPS: FeatureChip[] = [
   { icon: MessageSquare, label: "Live updates on orders" },
   { icon: Star, label: "Highly rated riders" },
   { icon: Phone, label: "24/7 support for customers & sellers" },
-  { icon: Loader, label: "Quick & easy onboarding" },
+  { icon: LoaderIcon, label: "Quick & easy onboarding" },
 ]
 
 /** The section the chips sit on: cream under the Home hero, ink under the audience heroes. */

@@ -2,8 +2,8 @@ import type { CSSProperties } from "react"
 import { StepLabel } from "@/components/brand/StepLabel"
 import { cn } from "@/lib/utils"
 import { SCENE_POSTS, SCENE_ROUTES, SCENE_SMS, SCENE_STEPS, STAGE } from "../data/hero"
-import { EXAMPLE_NUMBER, SMS_MESSAGES } from "../data/sms"
-import { SmsCard } from "./SmsCard"
+import { EXAMPLE_NUMBER, SMS_MESSAGES } from "@/components/brand/sms-messages"
+import { SmsCard } from "@/components/brand/SmsCard"
 
 const at = (left: number, top: number): CSSProperties => ({ left, top })
 

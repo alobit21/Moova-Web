@@ -18,7 +18,7 @@ export function CustomersInvite() {
   const visualRef = useScrollZoom<HTMLDivElement>()
 
   return (
-    <section aria-labelledby="invite-title" className="bg-white px-5 pt-16 md:px-10 md:pt-24 xl:px-20">
+    <section id="invite" aria-labelledby="invite-title" className="bg-white px-5 pt-16 md:px-10 md:pt-24 xl:px-20">
       <div className="mx-auto max-w-page">
         <LiveActivity className="h-[52px] rounded-full bg-ink" />
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { ArrowRight, LoaderCircle, MessageSquare, Package } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { EXAMPLE_NUMBER } from "../data/sms"
+import { EXAMPLE_NUMBER } from "@/components/brand/sms-messages"
 
 /** Moova tracking numbers start with M (MOV-…), as the previous tracking form checked. */
 const TRACKING_NUMBER_PATTERN = /^M[\w-]+$/i

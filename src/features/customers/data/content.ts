@@ -3,7 +3,7 @@ import buyerRateDelivery from "@/assets/images/moova pngs/Buyer rate delivery.pn
 import buyerReviewThanks from "@/assets/images/moova pngs/Buyer review thanks.png"
 import type { Faq } from "@/components/sections/FaqSection"
 import type { ParcelView } from "../lib/parcel-view"
-import { EXAMPLE_NUMBER } from "./sms"
+import { EXAMPLE_NUMBER } from "@/components/brand/sms-messages"
 
 /** A step of "Your parcel, every step of the way.". */
 export interface TrackStep {

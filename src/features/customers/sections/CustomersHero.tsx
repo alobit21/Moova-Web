@@ -71,7 +71,7 @@ export function CustomersHero({ onTrack, initialNumber, searching, error }: Cust
             <Reveal variant="hero" delay={revealDelay(ORDER.headline)}>
               <h1
                 id="customers-title"
-                className="text-[42px] leading-[1.05] font-bold tracking-[-0.035em] text-ink md:text-[60px]"
+                className="text-mobile-hero font-bold text-ink md:text-display-h1"
               >
                 <span className="md:block">Bought it online?</span> Track it here.
               </h1>

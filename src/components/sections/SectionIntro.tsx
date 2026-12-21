@@ -3,13 +3,14 @@ import { Reveal } from "@/components/animation/Reveal"
 import { useTextFill } from "@/hooks/useTextFill"
 import { cn } from "@/lib/utils"
 
-/** light: on white and cream sections. dark: on the ink and brand-blue sections. */
+/** light: on white and cream sections. dark: on the ink and brand-blue sections. blue: dark with a white eyebrow (Home). */
 const TONES = {
   light: { eyebrow: "text-brand-primary", title: "text-ink", description: "text-ink-soft" },
   dark: { eyebrow: "text-reward", title: "text-white", description: "text-white" },
+  blue: { eyebrow: "text-white", title: "text-white", description: "text-white" },
 } as const
 
-/** lg: the design's 56px headings. md: a calmer 44px, for pages whose sections sit close together. */
+/** md: the site's 44px headings. lg: the Heading/H2 token, for a section that leads a page. */
 const SIZES = {
   lg: { title: "text-mobile-h2 md:text-heading-h2 md:leading-[1.04]", description: "text-body-lg" },
   md: { title: "text-[30px] leading-[1.15] md:text-[44px] md:leading-[1.1] md:tracking-[-0.03em]", description: "text-body md:text-[18px]" },
@@ -37,7 +38,7 @@ export function SectionIntro({
   description,
   tone = "light",
   align = "left",
-  size = "lg",
+  size = "md",
   className,
   titleClassName,
 }: SectionIntroProps) {

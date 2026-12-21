@@ -1,13 +1,14 @@
 import { ArrowRight, MapPin } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
+import { CityRoad } from "@/components/brand/CityRoad"
 import { PillButton } from "@/components/brand/PillButton"
 import { SmartLink } from "@/components/brand/SmartLink"
 import { StoreBadge } from "@/components/brand/StoreBadge"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { SITE_LINKS } from "@/lib/site-links"
-import { CityRoad } from "../components/CityRoad"
 import { HeroMockups } from "../components/HeroMockups"
+import { QUOTE_ID } from "./HomeQuote"
 
 /** The hero's headline and scene drift up at this share of the scroll (parallax, as in the reference). */
 const HERO_PARALLAX = 0.08
@@ -57,7 +58,7 @@ export function HomeHero() {
             <PillButton href={SITE_LINKS.startFree}>
               Start free <ArrowRight className="size-5" aria-hidden />
             </PillButton>
-            <PillButton href={SITE_LINKS.getQuote} variant="secondary">
+            <PillButton href={`#${QUOTE_ID}`} variant="secondary">
               Get a quote <MapPin className="size-5" aria-hidden />
             </PillButton>
           </Reveal>

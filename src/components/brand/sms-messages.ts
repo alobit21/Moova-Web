@@ -1,4 +1,4 @@
-import { Bike, MapPin, Package, ShieldCheck, type LucideIcon } from "lucide-react"
+import { Bike, Check, MapPin, Package, ShieldCheck, type LucideIcon } from "lucide-react"
 
 /** One of the SMS updates Moova sends the buyer. */
 export interface SmsMessage {
@@ -27,6 +27,13 @@ export const SMS_MESSAGES = {
     text: "Good news! Salvatory Y. will deliver your order. Plate: MC 124.",
     icon: Bike,
     iconTone: "bg-reward text-ink",
+  },
+  pickedUp: {
+    title: "Picked up",
+    time: "09:52",
+    text: "Your order has been picked up and is on its way to you.",
+    icon: Check,
+    iconTone: "bg-energy text-white",
   },
   onTheWay: {
     title: "On the way",

@@ -1,6 +1,6 @@
 import riderPortrait from "@/assets/images/driver/Rider Hero.png"
 import { cn } from "@/lib/utils"
-import { SCENE_DISC, SCENE_POINTS, SCENE_RIDER, SCENE_SHIELD } from "../data/hero"
+import { SCENE_DISC, SCENE_ORIGIN, SCENE_POINTS, SCENE_RIDER, SCENE_SCALE, SCENE_SHIELD } from "../data/hero"
 import { RankShield } from "./RankShield"
 
 /**
@@ -11,7 +11,11 @@ export function HeroScene({ floatDelay, className }: { floatDelay: number; class
   return (
     <div
       className={cn("absolute inset-0 animate-float motion-reduce:animate-none", className)}
-      style={{ animationDelay: `${floatDelay}ms` }}
+      style={{
+        animationDelay: `${floatDelay}ms`,
+        scale: SCENE_SCALE,
+        transformOrigin: `${SCENE_ORIGIN.x}px ${SCENE_ORIGIN.y}px`,
+      }}
     >
       <span
         className="absolute rounded-full bg-brand-primary"

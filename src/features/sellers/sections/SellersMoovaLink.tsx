@@ -1,6 +1,7 @@
-import { Check, Loader } from "lucide-react"
+import { Check } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
 import { revealDelay } from "@/components/animation/reveal-timing"
+import { LoaderIcon } from "@/components/brand/LoaderIcon"
 import { SmartLink } from "@/components/brand/SmartLink"
 import { SectionIntro } from "@/components/sections/SectionIntro"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
@@ -15,13 +16,13 @@ export function SellersMoovaLink() {
   const visualRef = useScrollZoom<HTMLDivElement>()
 
   return (
-    <section aria-labelledby="moova-link" className="overflow-hidden bg-brand-primary px-5 pt-[116px] pb-[138px] md:px-10 xl:px-20">
+    <section id="moova-link" aria-labelledby="moova-link-title" className="overflow-hidden bg-brand-primary px-5 pt-[116px] pb-[138px] md:px-10 xl:px-20">
       <div className="mx-auto grid max-w-page items-start gap-12 lg:grid-cols-[minmax(0,732px)_auto] lg:justify-between">
         <div className="lg:pt-[59px]">
           <SectionIntro
             tone="dark"
             eyebrow="Moova Link"
-            title={<span id="moova-link">Let your deliveries vouch for you.</span>}
+            title={<span id="moova-link-title">Let your deliveries vouch for you.</span>}
             description="Sellers already share one Moova Link in their bio. Buyers see real deliveries, ratings and verified reviews before they pay, so nobody asks for screenshots again."
           />
 
@@ -39,7 +40,7 @@ export function SellersMoovaLink() {
               href={TEMPLATES_HREF}
               className="inline-flex h-14 items-center gap-3 rounded-full bg-white px-8 text-[17px] font-semibold text-brand-primary motion-press"
             >
-              Browse Moova Link templates <Loader className="size-6" aria-hidden />
+              Browse Moova Link templates <LoaderIcon className="size-6" aria-hidden />
             </SmartLink>
             <p className="inline-flex h-[30px] items-center gap-2 rounded-full border-2 border-ink bg-feed-lilac px-4 text-body-sm font-semibold text-ink">
               <span className="size-2 rounded-full bg-trust" aria-hidden />

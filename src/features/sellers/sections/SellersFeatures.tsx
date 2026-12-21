@@ -69,7 +69,7 @@ function FeatureCard({ feature }: { feature: SellerFeature }) {
         tone
       )}
     >
-      <h3 className="text-[56px] leading-[57px] font-bold tracking-[-0.03em] text-ink">{title}</h3>
+      <h3 className="text-heading-h2 font-bold text-ink">{title}</h3>
       <p className="mt-[11px] text-body text-ink">{description}</p>
       {/* The phone runs off the bottom of the card, cut 40px above its edge */}
       <div className="mt-3 flex min-h-0 flex-1 justify-center overflow-hidden">

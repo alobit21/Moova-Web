@@ -15,8 +15,15 @@ export const SCENE_SHIELD = { left: 871, top: 577, width: 78 } as const
 
 /** The points pill over the disc. */
 export const SCENE_POINTS = { left: 1119.5, top: 206.5 } as const
+/**
+ * The scene is drawn at this share of the design's size, shrunk towards where the rider stands on the
+ * road (SCENE_ORIGIN), so it sits calmer beside the headline.
+ */
+export const SCENE_SCALE = 0.7
+export const SCENE_ORIGIN = { x: 1070, y: 988 } as const
+
 /** The part of the stage the scene covers: on phones it is shown on its own, under the text. */
-export const SCENE_VIEW = { left: 750, top: 180, width: 640, height: STAGE.height - 180 } as const
+export const SCENE_VIEW = { left: 770, top: 380, width: 620, height: STAGE.height - 380 } as const
 
 /** Where the buildings stand: the top of the road's yellow line. */
 export const GROUND_Y = 988

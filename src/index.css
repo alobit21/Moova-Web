@@ -4,9 +4,6 @@
 @import "@fontsource-variable/instrument-sans";
 @import "leaflet/dist/leaflet.css";
 
-
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
     --color-brand: var(--brand);
     --color-tracking: var(--tracking);
@@ -91,28 +88,28 @@
     --color-line: #E5E7EB;                    /* border/subtle */
 
     /* Typography: Instrument Sans at every size */
-    --text-display-hero: 104px;               /* Display/Hero */
+    --text-display-hero: clamp(52px, 5.6vw, 80px); /* Display/Hero */
     --text-display-hero--line-height: 1.02;
     --text-display-hero--letter-spacing: -0.04em;
     /* H1 and H2 reach their design size at 1440 and shrink with the screen below it */
-    --text-display-h1: clamp(48px, 5vw, 72px);       /* Display/H1: 72px */
+    --text-display-h1: clamp(36px, 3.9vw, 56px);     /* Display/H1: 56px */
     --text-display-h1--line-height: 1.04;
     --text-display-h1--letter-spacing: -0.035em;
-    --text-heading-h2: clamp(40px, 3.889vw, 56px);   /* Heading/H2: 56px */
+    --text-heading-h2: clamp(30px, 3.05vw, 44px);    /* Heading/H2: 44px */
     --text-heading-h2--line-height: 1.08;
     --text-heading-h2--letter-spacing: -0.03em;
-    --text-heading-h3: 32px;                  /* Heading/H3 */
+    --text-heading-h3: 26px;                  /* Heading/H3 */
     --text-heading-h3--line-height: 1.15;
-    --text-heading-h4: 24px;                  /* Heading/H4 */
+    --text-heading-h4: 21px;                  /* Heading/H4 */
     --text-heading-h4--line-height: 1.25;
-    --text-stat: 56px;                        /* Stat/Number */
+    --text-stat: 44px;                        /* Stat/Number */
     --text-stat--line-height: 1;
-    --text-mobile-hero: 52px;                 /* Mobile/Hero */
+    --text-mobile-hero: 42px;                 /* Mobile/Hero */
     --text-mobile-hero--line-height: 1.04;
     --text-mobile-hero--letter-spacing: -0.035em;
-    --text-mobile-h2: 36px;                   /* Mobile/H2 */
+    --text-mobile-h2: 30px;                   /* Mobile/H2 */
     --text-mobile-h2--line-height: 1.1;
-    --text-body-lg: 20px;                     /* Body/Large */
+    --text-body-lg: 18px;                     /* Body/Large */
     --text-body-lg--line-height: 1.5;
     --text-body: 16px;                        /* Body/Default */
     --text-body--line-height: 1.5;
@@ -139,6 +136,8 @@
     --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-nav-in: nav-in 0.8s var(--ease-spring) both;
     --animate-float: float 6s ease-in-out infinite;
+    /* The Loader icon: five turns in 5s, then still for 3s */
+    --animate-loader-cycle: loader-cycle 8s linear infinite;
     /* The live activity strip: its items roll by in a loop, so the last one is read in full too */
     --animate-ticker: ticker 40s linear infinite;
     /* The ride is 12s and starts mid-cycle, so the rider is already on the road at load */
@@ -157,6 +156,10 @@
     }
     @keyframes ticker {
         to { transform: translateX(-50%); }
+    }
+    @keyframes loader-cycle {
+        0% { transform: rotate(0deg); }
+        62.5%, 100% { transform: rotate(1800deg); }
     }
     @keyframes float {
         0%, 100% { transform: translateY(0); }
@@ -291,41 +294,6 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-    color-scheme: dark;
-    --background: #0b1220;
-    --foreground: #f1f5f9;
-    --card: #131b2c;
-    --card-foreground: #f1f5f9;
-    --popover: #131b2c;
-    --popover-foreground: #f1f5f9;
-    --primary: #e2e8f0;
-    --primary-foreground: #0b1220;
-    --secondary: #1b2438;
-    --secondary-foreground: #f1f5f9;
-    --muted: #1b2438;
-    --muted-foreground: #94a3b8;
-    --accent: #1b2438;
-    --accent-foreground: #f1f5f9;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: #64748b;
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: #131b2c;
-    --sidebar-foreground: #f1f5f9;
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: #f1f5f9;
-    --sidebar-accent: #1b2438;
-    --sidebar-accent-foreground: #f1f5f9;
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: #64748b;
 }
 
 @layer base {

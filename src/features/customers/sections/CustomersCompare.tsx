@@ -3,9 +3,9 @@ import { revealDelay } from "@/components/animation/reveal-timing"
 import { SectionIntro } from "@/components/sections/SectionIntro"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { cn } from "@/lib/utils"
-import { SmsCard } from "../components/SmsCard"
+import { SmsCard } from "@/components/brand/SmsCard"
 import { SILENT_CHAT } from "../data/content"
-import { SMS_MESSAGES } from "../data/sms"
+import { SMS_MESSAGES } from "@/components/brand/sms-messages"
 
 const UPDATES = [SMS_MESSAGES.created, SMS_MESSAGES.assigned, SMS_MESSAGES.onTheWay, SMS_MESSAGES.delivered]
 

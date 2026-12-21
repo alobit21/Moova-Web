@@ -1,5 +1,6 @@
-import { Check, Loader, Package, Trophy, type LucideIcon } from "lucide-react"
+import { Check, Package, Trophy, type LucideIcon } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
+import { LoaderIcon } from "@/components/brand/LoaderIcon"
 import { cn } from "@/lib/utils"
 
 interface ActivityItem {
@@ -12,7 +13,7 @@ const LIVE_ACTIVITY: ActivityItem[] = [
   { icon: Package, text: "Kicks TZ in Mbezi just sent a delivery · 2 min ago" },
   { icon: Check, text: "Asha in Sinza received her order · 4 min ago" },
   { icon: Trophy, text: "Rider Juma reached Bronze level · 9 min ago" },
-  { icon: Loader, text: "A new shop joined from Kariakoo" },
+  { icon: LoaderIcon, text: "A new shop joined from Kariakoo" },
 ]
 
 /**

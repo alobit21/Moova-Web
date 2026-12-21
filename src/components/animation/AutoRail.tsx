@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
-/** One full pass of the row takes this long (the reference's feature-card rail). */
+/** One full pass of the row takes this long by default (the reference's feature-card rail). */
 const LOOP_MS = 65_000
 /** After a drag or a sideways wheel the rail waits this long before it moves on by itself. */
 const RESUME_AFTER_INPUT_MS = 1500
@@ -17,6 +17,8 @@ interface AutoRailProps {
   className?: string
   /** Space before the first item. */
   paddingLeft?: number
+  /** How long one full pass of the row takes, in ms (Home's marquees take 30s). */
+  loopMs?: number
 }
 
 /**
@@ -24,7 +26,7 @@ interface AutoRailProps {
  * holds it, and it can be dragged or scrolled sideways by hand; it carries on by itself shortly after.
  * The row is drawn twice so the loop never shows a gap. With reduced motion it only moves by hand.
  */
-export function AutoRail({ children, gap, className, paddingLeft = 0 }: AutoRailProps) {
+export function AutoRail({ children, gap, className, paddingLeft = 0, loopMs = LOOP_MS }: AutoRailProps) {
   const railRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
 
@@ -49,7 +51,7 @@ export function AutoRail({ children, gap, className, paddingLeft = 0 }: AutoRail
       const loop = track.scrollWidth / 2
       if (!visible || !loop) return
 
-      if (!drag && now > holdUntil && !reducedMotion) offset -= step * (loop / LOOP_MS)
+      if (!drag && now > holdUntil && !reducedMotion) offset -= step * (loop / loopMs)
       if (offset <= -loop) offset += loop
       if (offset > 0) offset -= loop
       track.style.transform = `translate3d(${offset}px, 0, 0)`
@@ -105,7 +107,7 @@ export function AutoRail({ children, gap, className, paddingLeft = 0 }: AutoRail
       rail.removeEventListener("mouseleave", onLeave)
       rail.removeEventListener("wheel", onWheel)
     }
-  }, [])
+  }, [loopMs])
 
   return (
     <div

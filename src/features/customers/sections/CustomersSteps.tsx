@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react"
-import { Loader } from "lucide-react"
 import { Reveal } from "@/components/animation/Reveal"
+import { LoaderIcon } from "@/components/brand/LoaderIcon"
 import { SectionIntro } from "@/components/sections/SectionIntro"
 import { useAutoAdvance } from "@/hooks/useAutoAdvance"
 import { useFitScale } from "@/hooks/useFitScale"
@@ -8,10 +8,10 @@ import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { cn } from "@/lib/utils"
 import { NotePill } from "../components/NotePill"
 import { ParcelCard } from "../components/ParcelCard"
-import { SmsCard } from "../components/SmsCard"
+import { SmsCard } from "@/components/brand/SmsCard"
 import { TrackCard } from "../components/TrackCard"
 import { EXAMPLE_PARCEL, TRACK_STEPS } from "../data/content"
-import { EXAMPLE_NUMBER, SMS_MESSAGES } from "../data/sms"
+import { EXAMPLE_NUMBER, SMS_MESSAGES } from "@/components/brand/sms-messages"
 
 /** Each step shows for 4s, as in the reference. */
 const DURATIONS_MS = TRACK_STEPS.map(() => 4000)
@@ -87,7 +87,7 @@ export function CustomersSteps() {
                 ))}
               </ol>
               <p className="mt-6 flex items-center gap-2.5 text-body text-ink-soft">
-                <Loader className="size-5 shrink-0 text-ink" aria-hidden />
+                <LoaderIcon className="size-5 shrink-0 text-ink" aria-hidden />
                 {TRACK_STEPS[index].note}
               </p>
             </div>

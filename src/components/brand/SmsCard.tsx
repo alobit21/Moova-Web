@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import { cn } from "@/lib/utils"
-import type { SmsMessage } from "../data/sms"
+import type { SmsMessage } from "./sms-messages"
 
 interface SmsCardProps {
   message: SmsMessage

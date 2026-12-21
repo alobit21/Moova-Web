@@ -2,17 +2,24 @@ import { useSearchParams, Navigate } from "react-router-dom"
 import { SEO } from "@/components/seo/SEO"
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar"
 import { SiteHeader } from "@/components/layout/SiteHeader"
+import { FaqSection } from "@/components/sections/FaqSection"
 import { FeatureChips } from "@/components/sections/FeatureChips"
+import { SITE_LINKS } from "@/lib/site-links"
+import { HOME_FAQS } from "@/features/home/data/content"
+import { HomeBuyers } from "@/features/home/sections/HomeBuyers"
+import { HomeCommunity } from "@/features/home/sections/HomeCommunity"
+import { HomeCta } from "@/features/home/sections/HomeCta"
 import { HomeHero } from "@/features/home/sections/HomeHero"
-import { BecomeOne } from "@/features/landing/sections/BecomeOne"
-import { BuiltForGrowingBusinesses } from "@/features/landing/sections/BuiltForGrowingBusinesses"
-import { DeliverWithConfidence } from "@/features/landing/sections/DeliverWithConfidence"
-import { DeliverySpeaks } from "@/features/landing/sections/DeliverySpeaks"
-import { EverythingYouNeed } from "@/features/landing/sections/EverythingYouNeed"
-import { FAQ } from "@/features/landing/sections/FAQ"
-import { SecondSale } from "@/features/landing/sections/SecondSale"
-import { Testimonials } from "@/features/landing/sections/Testimonials"
-import { TrackingSpeaks } from "@/features/tracking/sections/TrackingSpeaks"
+import { HomeMoments } from "@/features/home/sections/HomeMoments"
+import { HomePains } from "@/features/home/sections/HomePains"
+import { HomePricing } from "@/features/home/sections/HomePricing"
+import { HomeQuote } from "@/features/home/sections/HomeQuote"
+import { HomeReputation } from "@/features/home/sections/HomeReputation"
+import { HomeRiders } from "@/features/home/sections/HomeRiders"
+import { HomeSellerDay } from "@/features/home/sections/HomeSellerDay"
+import { HomeShops } from "@/features/home/sections/HomeShops"
+import { HomeSmsUpdates } from "@/features/home/sections/HomeSmsUpdates"
+import { HomeTools } from "@/features/home/sections/HomeTools"
 
 export function Landing() {
   const [searchParams] = useSearchParams()
@@ -34,16 +41,30 @@ export function Landing() {
       </div>
       <main>
         <FeatureChips />
-        <SecondSale />
-        {/* <DeliveryJourney /> */}
-        <DeliverySpeaks />
-        <BecomeOne />
-        <EverythingYouNeed />
-        <BuiltForGrowingBusinesses />
-        <TrackingSpeaks />
-        <Testimonials />
-        <DeliverWithConfidence />
-        <FAQ />
+        <HomeSellerDay />
+        <HomePains />
+        <HomeMoments />
+        <HomeSmsUpdates />
+        <HomeQuote />
+        <HomeReputation />
+        <HomeTools />
+        <HomeRiders />
+        <HomeBuyers />
+        <HomeShops />
+        <HomeCommunity />
+        <HomePricing />
+        {/* The footer's FAQ link lands here (/#faq) */}
+        <FaqSection
+          id="faq"
+          titleId="home-faq"
+          eyebrow="FAQs"
+          title="Questions, answered."
+          description="Still unsure? Our team replies within minutes."
+          items={HOME_FAQS}
+          contact={{ label: "Chat with us", href: SITE_LINKS.contact }}
+          size="md"
+        />
+        <HomeCta />
       </main>
     </>
   )

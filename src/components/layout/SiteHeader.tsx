@@ -39,7 +39,8 @@ const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree 
  *
  * Place it straight after the element above it: it takes no room in the flow and is drawn `offset`px
  * below that point, so the section behind it leaves room for it: the offset plus the header's
- * height, 56px and from sm 68px.
+ * height: 68px on a 1440 screen, scaling with the screen width down to 48px
+ * (as the reference scales its header).
  */
 export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, logo = moovaLogo }: SiteHeaderProps) {
   const { pathname } = useLocation()
@@ -60,9 +61,9 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, lo
           <Link
             to="/"
             aria-label="Moova home"
-            className="flex h-14 items-center rounded-full border-2 border-ink bg-white px-5 sm:h-[68px]"
+            className="flex h-[clamp(48px,4.72vw,68px)] items-center rounded-full border-2 border-ink bg-white px-[clamp(14px,1.39vw,20px)]"
           >
-            <img src={logo} alt="Moova" className="h-7 w-auto sm:h-9" />
+            <img src={logo} alt="Moova" className="h-[clamp(24px,2.5vw,36px)] w-auto" />
           </Link>
 
           <nav aria-label="Main" className="hidden rounded-full border-2 border-ink bg-white p-1.5 lg:block">
@@ -75,7 +76,7 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, lo
                       to={link.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "block rounded-full px-4 py-1.5 text-[17px] leading-6 font-medium",
+                        "block rounded-full px-[clamp(12px,1.11vw,16px)] py-1.5 text-[clamp(15px,1.18vw,17px)] leading-6 font-medium",
                         active ? "bg-action text-white" : "text-ink"
                       )}
                     >
@@ -88,11 +89,11 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, lo
           </nav>
 
           {/* From lg the actions keep Home's width (Log in + Start free), so the nav stays put across pages */}
-          <div className="flex items-center justify-end gap-3 lg:min-w-[243px]">
+          <div className="flex items-center justify-end gap-3 lg:min-w-[220px]">
             {showLogin && (
               <SmartLink
                 href={SITE_LINKS.login}
-                className="hidden h-10 items-center rounded-full px-5 text-[17px] font-medium text-brand-primary motion-press lg:inline-flex"
+                className="hidden h-10 items-center rounded-full px-4 text-[clamp(15px,1.18vw,17px)] font-medium text-brand-primary motion-press lg:inline-flex"
               >
                 Log in
               </SmartLink>
@@ -115,7 +116,7 @@ function MobileMenu({ pathname, cta, showLogin }: { pathname: string; cta: Heade
         render={
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-full border-2 border-ink bg-white text-ink motion-press lg:hidden"
+            className="grid size-11 place-items-center rounded-full border-2 border-ink bg-white text-ink motion-press lg:hidden"
           >
             <Menu className="size-5" aria-hidden />
             <span className="sr-only">Open menu</span>
