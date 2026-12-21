@@ -39,6 +39,7 @@ export function SellersPage() {
         />
         <SellersCta />
         <FaqSection
+          id="seller-faqs"
           titleId="seller-faq"
           eyebrow="Seller FAQs"
           title="Seller questions."

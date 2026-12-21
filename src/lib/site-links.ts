@@ -37,10 +37,9 @@ export const SITE_LINKS: Record<
   getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
-  /* No contact page yet: contacting the team calls the support line */
-  contact: SUPPORT_PHONE,
-  /* No careers page yet */
-  careers: undefined,
+  contact: "/company#contact",
+  /* Careers and Contact are the last parts of the Company page */
+  careers: "/company#careers",
   /* The Moova Link section of Sellers */
   shopLink: "/sellers#moova-link",
   /* Verified Purchase reviews: the rating section of Customers */

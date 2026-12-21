@@ -21,6 +21,9 @@ export function AppRoutes() {
       <Route path="/riders" element={<RidersPage />} />
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/company" element={<CompanyPage />} />
+      {/* Careers and Contact are parts of the Company page */}
+      <Route path="/careers" element={<Navigate to="/company#careers" replace />} />
+      <Route path="/contact" element={<Navigate to="/company#contact" replace />} />
       {/* The tracking addresses already sent in SMS lead to Customers, which tracks the number in them */}
       <Route path="/tracking" element={<ToCustomers />} />
       <Route path="/track" element={<ToCustomers />} />
