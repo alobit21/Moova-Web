@@ -20,7 +20,7 @@ export function SellersFeatures() {
   const railRef = useScrollZoom<HTMLDivElement>()
 
   return (
-    <section aria-labelledby="seller-features" className="relative bg-ink pt-[95px] pb-[146px]">
+    <section id="features" aria-labelledby="seller-features" className="relative bg-ink pt-[95px] pb-[146px]">
       <div className="mx-auto flex max-w-page flex-wrap items-end justify-between gap-6 px-5 md:px-10 xl:px-20">
         <SectionIntro
           tone="dark"

@@ -20,6 +20,7 @@ export const SITE_LINKS: Record<
   | "appStore"
   | "contact"
   | "careers"
+  | "stories"
   | "shopLink"
   | "verified"
   | "faq"
@@ -42,6 +43,8 @@ export const SITE_LINKS: Record<
   contact: "/company#contact",
   /* Careers and Contact are the last parts of the Company page */
   careers: "/company#careers",
+  /* The founder's story on the Company page */
+  stories: "/company#story",
   /* The Moova Link section of Sellers */
   shopLink: "/sellers#moova-link",
   /* Verified Purchase reviews: the rating section of Customers */

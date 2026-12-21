@@ -26,14 +26,16 @@ export const SELLER_TOOLS: SellerTool[] = [
     title: "Boda Wangu",
     description: "Already work with a rider you trust? Invite them by SMS and manage them in Moova.",
     tone: "bg-surface-rider",
-    href: undefined,
+    /* The Boda Wangu section of the Riders page */
+    href: "/riders#boda-wangu",
   },
   {
     icon: Repeat,
     title: "Reorder in 1 tap",
     description: "Regular customers and routes, pre-filled from last time.",
     tone: "bg-feed-lilac",
-    href: undefined,
+    /* The "Get rated. Reorder in 1 tap." card of the features rail */
+    href: "#features",
   },
   {
     icon: MessageSquare,

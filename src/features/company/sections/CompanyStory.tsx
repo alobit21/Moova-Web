@@ -8,7 +8,7 @@ export function CompanyStory() {
   const quoteRef = useTextFill<HTMLHeadingElement>()
 
   return (
-    <section aria-labelledby="founder-story" className="bg-white px-5 py-16 md:px-10 md:py-[110px] xl:px-20">
+    <section id="story" aria-labelledby="founder-story" className="bg-white px-5 py-16 md:px-10 md:py-[110px] xl:px-20">
       <Reveal>
         <article className="mx-auto grid max-w-[1280px] overflow-hidden rounded-[32px] border-2 border-ink bg-white shadow-ink-lg lg:grid-cols-[420px_minmax(0,1fr)]">
           <div className="bg-brand-primary px-6 pt-10 pb-10 sm:px-10 lg:pt-[42px] lg:pb-[60px]">

@@ -29,7 +29,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { label: "About us", href: "/company" },
-      { label: "Stories", href: undefined },
+      { label: "Stories", href: SITE_LINKS.stories },
       { label: "Careers", href: SITE_LINKS.careers },
       { label: "Contact", href: SITE_LINKS.contact },
     ],

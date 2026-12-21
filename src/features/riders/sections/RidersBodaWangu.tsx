@@ -15,7 +15,7 @@ const SCREEN_WIDTH = 218
 /** "Your shop already trusts you. Now it's official.": Boda Wangu in three steps, shop to rider. */
 export function RidersBodaWangu() {
   return (
-    <section aria-labelledby="rider-boda" className="bg-surface-merchant px-5 pt-[118px] pb-[120px] md:px-10 xl:px-20">
+    <section id="boda-wangu" aria-labelledby="rider-boda" className="bg-surface-merchant px-5 pt-[118px] pb-[120px] md:px-10 xl:px-20">
       <SectionIntro
         align="center"
         className="mx-auto max-w-[760px]"
