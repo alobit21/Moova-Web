@@ -38,7 +38,7 @@ export const SMS_MESSAGES = {
   onTheWay: {
     title: "On the way",
     time: "10:05",
-    text: `Your order will arrive soon. Track it live: moova.co.tz/t/${EXAMPLE_NUMBER}`,
+    text: `Your order will arrive soon. Track it live: moovaafrika.com/t/${EXAMPLE_NUMBER}`,
     icon: MapPin,
     iconTone: "bg-action text-white",
   },

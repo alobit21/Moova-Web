@@ -354,7 +354,7 @@ function NotFound({ message }: { message: string }) {
         <h1 className="text-xl font-semibold">Page not found</h1>
         <p className="mt-2 text-[#5E656E]">{message}</p>
         <Link to="/" className="mt-6 inline-block text-sm font-medium hover:underline" style={{ color: GREEN }}>
-          Go to moova.co.tz
+          Go to moovaafrika.com
         </Link>
       </div>
     </main>

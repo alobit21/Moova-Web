@@ -241,7 +241,7 @@ export function Message({ title, text, icon }: { title: string; text: string; ic
       <h2 className="text-xl font-semibold text-foreground">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-[#5E656E]">{text}</p>
       <Link to="/" className="mt-6 inline-block text-sm font-medium text-[#2648A6] hover:underline">
-        Go to moova.co.tz
+        Go to moovaafrika.com
       </Link>
     </div>
   )

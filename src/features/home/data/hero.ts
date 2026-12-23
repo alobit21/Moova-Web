@@ -17,7 +17,7 @@ export const HERO_NOTIFICATIONS: HeroNotification[] = [
     tone: "bg-surface-merchant-strong text-ink",
     title: "Driver assigned",
     time: "09:41",
-    body: "Salvatory Y. (MC 124) is bringing your order. Track: moova.co.tz",
+    body: "Salvatory Y. (MC 124) is bringing your order. Track: moovaafrika.com",
     position: "left-0 top-[433px]",
   },
   {

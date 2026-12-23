@@ -11,8 +11,8 @@ export function apiWsBaseUrl(): string {
     return `wss://${host}`
   }
   if (host === "localhost" || host === "127.0.0.1") return `ws://${host}:8000`
-  if (host.includes("canary")) return "wss://canary-api.moova.co.tz"
-  return "wss://api.moova.co.tz"
+  if (host.includes("canary")) return "wss://canary-api.moovaafrika.com"
+  return "wss://api.moovaafrika.com"
 }
 
 export function apiHttpBaseUrl(): string {

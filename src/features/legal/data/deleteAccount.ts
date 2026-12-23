@@ -46,7 +46,7 @@ export const deleteSections: LegalDocSection[] = [
   {
     label: "Other requests",
     clauses: [
-      "To see, correct or limit the use of your information instead of deleting it, contact us in the same way. Read more in our Privacy Policy at moova.co.tz/privacy-policy.",
+      "To see, correct or limit the use of your information instead of deleting it, contact us in the same way. Read more in our Privacy Policy at moovaafrika.com/privacy-policy.",
     ],
   },
 ]

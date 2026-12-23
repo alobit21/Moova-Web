@@ -1,6 +1,6 @@
 export function initAnalytics() {
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID
-  const isProduction = window.location.hostname === "moova.co.tz" || window.location.hostname === "www.moova.co.tz"
+  const isProduction = window.location.hostname === "moovaafrika.com" || window.location.hostname === "www.moovaafrika.com"
 
   if (!measurementId || !isProduction) return
 

@@ -7,7 +7,7 @@ export const privacySections: LegalDocSection[] = [
     label: "Who we are",
     clauses: [
       "MOOVA is an AI-powered last-mile delivery and customer trust platform operated by SmartCava Company Limited, a company registered in the United Republic of Tanzania (“Moova”, “we”, “us” or “our”).",
-      "This Privacy Policy explains what personal information we collect, why we collect it, who we share it with, how long we keep it and what choices you have. It covers the Moova website (moova.co.tz), the Moova Merchant app, the Moova Driver app, our order tracking and feedback pages, and the SMS and WhatsApp messages we send about deliveries.",
+      "This Privacy Policy explains what personal information we collect, why we collect it, who we share it with, how long we keep it and what choices you have. It covers the Moova website (moovaafrika.com), the Moova Merchant app, the Moova Driver app, our order tracking and feedback pages, and the SMS and WhatsApp messages we send about deliveries.",
       "The Moova Merchant and Moova Driver apps are published on Google Play under the developer name Afingege Inc, our partner, on behalf of SmartCava Company Limited (MOOVA). Afingege Inc only publishes the apps; SmartCava Company Limited operates the service.",
       "We are the controller of the personal information described in this policy. You can reach us at smartcava@moova.co.tz or on +255 753 156 659.",
     ],
@@ -107,7 +107,7 @@ export const privacySections: LegalDocSection[] = [
         subclauses: [
           "ask what personal information we hold about you and receive a copy;",
           "ask us to correct information that is wrong or incomplete;",
-          "ask us to delete your information (see our Delete account page at moova.co.tz/delete-account);",
+          "ask us to delete your information (see our Delete account page at moovaafrika.com/delete-account);",
           "object to or ask us to limit certain processing, and withdraw consent you gave; and",
           "complain to the Personal Data Protection Commission of Tanzania.",
         ],
