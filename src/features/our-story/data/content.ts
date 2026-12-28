@@ -14,6 +14,7 @@ import teamToday from "@/assets/images/our-story/team-today.webp"
 import team from "@/assets/images/our-story/team.webp"
 import ronaVideo from "@/assets/images/social post/rona.mp4"
 import tulizaVideo from "@/assets/images/social post/tuliza.mp4"
+import postedVideo from "@/assets/images/stories/posted video.mp4"
 import ronaPoster from "@/assets/images/stories/rona-poster.webp"
 import tulizaPoster from "@/assets/images/stories/tuliza-poster.webp"
 import tulizaVisit from "@/assets/images/stories/tuliza-smart-sales.webp"
@@ -71,7 +72,7 @@ export type CollagePiece = Placed &
   (
     | { kind: "polaroid"; picture: Picture; caption: string }
     | { kind: "photo"; picture: Picture; caption: string; video?: VideoClip }
-    | { kind: "phone"; picture: Picture; caption: string; faded?: boolean }
+    | { kind: "phone"; picture: Picture; caption: string; faded?: boolean; video?: VideoClip }
     | { kind: "note"; text: string; shape: "strip" | "pill" | "badge" }
   )
 
@@ -252,6 +253,7 @@ export const YEAR_CHAPTERS: YearChapter[] = [
         kind: "phone",
         picture: { src: productVideo, alt: "The opening of the Moova product video" },
         caption: "Product video",
+        video: { src: postedVideo, title: "Moova product video" },
         x: 1301,
         y: 437,
         width: 187,

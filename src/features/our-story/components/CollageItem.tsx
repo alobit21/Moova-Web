@@ -14,6 +14,10 @@ const NOTE_SHAPES = {
   badge: "rounded-full bg-white",
 }
 
+/** A filmed piece lifts when hovered, to show it can be played. */
+const FILMED_HOVER =
+  "transition-[translate,rotate,filter] duration-300 ease-spring hover:-translate-y-1.5 hover:-rotate-1 hover:drop-shadow-[0_18px_28px_rgb(20_39_94/0.28)]"
+
 interface CollageItemProps {
   piece: CollagePiece
   onPlay: (video: VideoClip) => void
@@ -41,23 +45,48 @@ export function CollageItem({ piece, onPlay }: CollageItemProps) {
       )
 
     case "phone":
-      return (
-        <figure className="relative w-max">
-          <PhoneFrame
-            src={piece.picture.src}
-            alt={piece.picture.alt}
-            width={piece.width * PHONE_SCREEN_SHARE}
-            className={cn(piece.faded && "opacity-70")}
-          />
-          <figcaption className="absolute -top-3.5 left-3.5 rounded-full bg-ink px-3 py-1 text-body-sm font-semibold whitespace-nowrap text-white">
-            {piece.caption}
-          </figcaption>
-        </figure>
-      )
+      return <PhoneCard piece={piece} onPlay={onPlay} />
 
     case "photo":
       return <PhotoCard piece={piece} size={size} onPlay={onPlay} />
   }
+}
+
+interface PhoneCardProps {
+  piece: Extract<CollagePiece, { kind: "phone" }>
+  onPlay: (video: VideoClip) => void
+}
+
+/** An app screen in its phone, with its label; a filmed one plays on click. */
+function PhoneCard({ piece, onPlay }: PhoneCardProps) {
+  const { picture, caption, video, faded } = piece
+
+  return (
+    <figure className={cn("relative w-max", video && FILMED_HOVER)}>
+      <PhoneFrame src={picture.src} alt={picture.alt} width={piece.width * PHONE_SCREEN_SHARE} className={cn(faded && "opacity-70")} />
+      <figcaption className="absolute -top-3.5 left-3.5 rounded-full bg-ink px-3 py-1 text-body-sm font-semibold whitespace-nowrap text-white">
+        {caption}
+      </figcaption>
+      {video && (
+        <button
+          type="button"
+          onClick={() => onPlay(video)}
+          aria-label={`Play video: ${video.title}`}
+          className="absolute inset-0 cursor-pointer rounded-[32px] focus-visible:outline-4 focus-visible:outline-reward"
+        >
+          <PlayBadge className="top-7 right-5" />
+        </button>
+      )}
+    </figure>
+  )
+}
+
+function PlayBadge({ className }: { className: string }) {
+  return (
+    <span className={cn("absolute grid size-[52px] place-items-center rounded-full border-2 border-ink bg-white text-action", className)} aria-hidden>
+      <Play className="ml-0.5 size-5" />
+    </span>
+  )
 }
 
 interface PhotoCardProps {
@@ -94,16 +123,10 @@ function PhotoCard({ piece, size, onPlay }: PhotoCardProps) {
       style={size}
       onClick={() => onPlay(video)}
       aria-label={`Play video: ${video.title}`}
-      className={cn(
-        frame,
-        "cursor-pointer transition-[translate,rotate,filter] duration-300 ease-spring hover:-translate-y-1.5 hover:-rotate-1 hover:drop-shadow-[0_18px_28px_rgb(20_39_94/0.28)]",
-        "focus-visible:outline-4 focus-visible:outline-reward"
-      )}
+      className={cn(frame, FILMED_HOVER, "cursor-pointer focus-visible:outline-4 focus-visible:outline-reward")}
     >
       {content}
-      <span className="absolute top-3 right-3 grid size-[52px] place-items-center rounded-full border-2 border-ink bg-white text-action" aria-hidden>
-        <Play className="ml-0.5 size-5" />
-      </span>
+      <PlayBadge className="top-3 right-3" />
     </button>
   )
 }
