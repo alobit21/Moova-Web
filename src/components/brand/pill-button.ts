@@ -15,6 +15,8 @@ export const pillButton = cva(
       variant: {
         primary: "bg-action text-white hover:bg-action-hover",
         secondary: "bg-white text-ink",
+        /* On the dark sections: no outline, no shadow */
+        light: "border-white bg-white text-brand-primary shadow-none!",
       },
       size: {
         sm: "h-10 px-4 text-body-sm shadow-ink-sm",

@@ -7,6 +7,7 @@ import tulizaVideo from "@/assets/images/social post/tuliza.mp4"
 import ronaPoster from "@/assets/images/stories/rona-poster.webp"
 import tulizaPoster from "@/assets/images/stories/tuliza-poster.webp"
 import tulizaSmartSales from "@/assets/images/stories/tuliza-smart-sales.webp"
+import type { VideoClip } from "@/components/brand/VideoLightbox"
 
 /** The page's sections that its buttons, topics and tool cards lead to. */
 export const STORY_SECTIONS = {
@@ -18,10 +19,7 @@ export const STORY_SECTIONS = {
 } as const
 
 /** A seller's filmed interview. */
-export interface StoryVideo {
-  src: string
-  title: string
-}
+export type StoryVideo = VideoClip
 
 export const TULIZA_VIDEO: StoryVideo = { src: tulizaVideo, title: "Tuliza Ngozi interview" }
 export const RONA_VIDEO: StoryVideo = { src: ronaVideo, title: "Rona Shop interview" }

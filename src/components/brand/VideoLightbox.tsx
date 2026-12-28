@@ -1,15 +1,20 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { X } from "lucide-react"
-import type { StoryVideo } from "../data/content"
+
+/** A filmed clip with sound. */
+export interface VideoClip {
+  src: string
+  title: string
+}
 
 interface VideoLightboxProps {
   /** Kept while the lightbox fades out, so the video doesn't vanish before it */
-  video: StoryVideo | null
+  video: VideoClip | null
   open: boolean
   onClose: () => void
 }
 
-/** Plays a seller's interview with sound over the page. Closes with the button, Escape or a click outside. */
+/** Plays a clip with sound over the page. Closes with the button, Escape or a click outside. */
 export function VideoLightbox({ video, open, onClose }: VideoLightboxProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
