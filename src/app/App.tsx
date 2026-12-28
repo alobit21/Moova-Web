@@ -13,7 +13,7 @@ import { Loader } from "@/components/ui/loader"
 const PLAIN_HEADER_OFFSET_PX = 24
 
 /** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Tracking. */
-const REVAMPED_PATHS = /^\/(sellers|templates|stories|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
+const REVAMPED_PATHS = /^\/(sellers|templates|stories|riders|customers|company|our-story|careers|contact|track(ing)?(\/[^/]+)?)?\/?$/
 
 /** How long a page has to draw before the page scrolls to the section a link asked for. */
 const SECTION_SCROLL_DELAY_MS = 100

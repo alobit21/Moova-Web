@@ -40,9 +40,8 @@ export const SITE_LINKS: Record<
   getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
-  contact: "/company#contact",
-  /* Careers and Contact are the last parts of the Company page */
-  careers: "/company#careers",
+  contact: "/contact",
+  careers: "/careers",
   /* The sellers' stories, under Online Business */
   stories: "/stories",
   /* The Moova Link section of Sellers */
@@ -75,7 +74,16 @@ export interface NavAction {
 export interface NavMenu {
   label: string
   links: (NavLink | NavAction)[]
+  /** A page that belongs to this tab without being in its list */
+  page?: string
 }
+
+/** The pages under Company: its header list, and the bar at the top of each of them. */
+export const COMPANY_PAGES: NavLink[] = [
+  { label: "Our Story", href: "/our-story" },
+  { label: "Career", href: "/careers" },
+  { label: "Contact Us", href: "/contact" },
+]
 
 /** The header's tabs, in order. */
 export const SITE_NAV: (NavLink | NavMenu)[] = [
@@ -93,11 +101,8 @@ export const SITE_NAV: (NavLink | NavMenu)[] = [
   { label: "Tracking", href: "/tracking" },
   {
     label: "Company",
-    links: [
-      { label: "Our Story", href: "/company" },
-      { label: "Career", href: "/company#careers" },
-      { label: "Contact Us", href: "/company#contact" },
-    ],
+    links: COMPANY_PAGES,
+    page: "/company",
   },
 ]
 
@@ -105,7 +110,7 @@ export const SITE_NAV: (NavLink | NavMenu)[] = [
 export const MORE_NAV: NavMenu = {
   label: "More",
   links: [
-    { label: "Contact Us", href: "/company#contact" },
+    { label: "Contact Us", href: "/contact" },
     { label: "Seller FAQ", href: "/sellers#seller-faqs" },
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
     { label: "Cookie settings", onSelect: openCookieSettings },

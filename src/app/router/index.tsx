@@ -13,6 +13,9 @@ import { StoriesPage } from "@/features/stories/pages/StoriesPage"
 import { RidersPage } from "@/features/riders/pages/RidersPage"
 import { CustomersPage } from "@/features/customers/pages/CustomersPage"
 import { CompanyPage } from "@/features/company/pages/CompanyPage"
+import { OurStoryPage } from "@/features/our-story/pages/OurStoryPage"
+import { CareersPage } from "@/features/careers/pages/CareersPage"
+import { ContactPage } from "@/features/contact/pages/ContactPage"
 import { TrackingPage } from "@/features/tracking/pages/TrackingPage"
 import { TRACKING_NUMBER_PARAM, trackingPath } from "@/features/tracking/lib/tracking-link"
 
@@ -26,9 +29,9 @@ export function AppRoutes() {
       <Route path="/riders" element={<RidersPage />} />
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/company" element={<CompanyPage />} />
-      {/* Careers and Contact are parts of the Company page */}
-      <Route path="/careers" element={<Navigate to="/company#careers" replace />} />
-      <Route path="/contact" element={<Navigate to="/company#contact" replace />} />
+      <Route path="/our-story" element={<OurStoryPage />} />
+      <Route path="/careers" element={<CareersPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/tracking" element={<TrackingPage />} />
       {/* The tracking addresses already sent in SMS */}
       <Route path="/track" element={<ToTracking />} />
