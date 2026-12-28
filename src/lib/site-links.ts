@@ -14,7 +14,6 @@ export const SITE_LINKS: Record<
   | "notifyTemplates"
   | "track"
   | "support"
-  | "login"
   | "getApp"
   | "googlePlay"
   | "appStore"
@@ -36,15 +35,14 @@ export const SITE_LINKS: Record<
   notifyTemplates: getWhatsAppLink("Hi Moova, notify me when Moova Link templates launch."),
   track: "/customers#track",
   support: SUPPORT_PHONE,
-  login: undefined,
   getApp: undefined,
   googlePlay: undefined,
   appStore: undefined,
   contact: "/company#contact",
   /* Careers and Contact are the last parts of the Company page */
   careers: "/company#careers",
-  /* The founder's story on the Company page */
-  stories: "/company#story",
+  /* The sellers' stories, under Online Business */
+  stories: "/stories",
   /* The Moova Link section of Sellers */
   shopLink: "/sellers#moova-link",
   /* Verified Purchase reviews: the rating section of Customers */
@@ -63,14 +61,46 @@ export interface NavLink {
   href: string
 }
 
-/** The audience pages of the revamp. */
-export const SITE_NAV: NavLink[] = [
+/** A header tab that opens a list of pages instead of leading to one. */
+export interface NavMenu {
+  label: string
+  links: NavLink[]
+}
+
+/** The header's tabs, in order. */
+export const SITE_NAV: (NavLink | NavMenu)[] = [
   { label: "Home", href: "/" },
-  { label: "Sellers", href: "/sellers" },
+  {
+    label: "Online Business",
+    links: [
+      { label: "Sellers", href: "/sellers" },
+      { label: "Trusted Templates", href: "/templates" },
+      { label: "Stories", href: "/stories" },
+    ],
+  },
   { label: "Riders", href: "/riders" },
   { label: "Customers", href: "/customers" },
-  { label: "Company", href: "/company" },
+  /* The tracking card on Customers */
+  { label: "Tracking", href: "/customers#track" },
+  {
+    label: "Company",
+    links: [
+      { label: "Our Story", href: "/company" },
+      { label: "Career", href: "/company#careers" },
+      { label: "Contact Us", href: "/company#contact" },
+    ],
+  },
 ]
+
+/** The header's More button, beside the tabs. */
+export const MORE_NAV: NavMenu = {
+  label: "More",
+  links: [
+    { label: "Contact Us", href: "/company#contact" },
+    { label: "Seller FAQ", href: "/sellers#seller-faqs" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  ],
+}
 
 export function isExternalHref(href: string) {
   return /^https?:\/\//.test(href)

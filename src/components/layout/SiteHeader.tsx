@@ -6,12 +6,15 @@ import { SmartLink } from "@/components/brand/SmartLink"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { usePinned } from "@/hooks/usePinned"
-import { SITE_LINKS, SITE_NAV } from "@/lib/site-links"
+import { MORE_NAV, SITE_LINKS, SITE_NAV, type NavLink, type NavMenu } from "@/lib/site-links"
 import { cn } from "@/lib/utils"
+import { NavDropdown } from "./NavDropdown"
 
 /** How far the header pins from the top of the screen once the page scrolls under it. */
 const PIN_TOP_PX = 12
@@ -25,8 +28,6 @@ interface SiteHeaderProps {
   /** Gap between the element above and the header, in px: 48 on Home, 25 on the audience pages. */
   offset?: number
   cta?: HeaderCta
-  /** The design shows Log in on Home only. */
-  showLogin?: boolean
   /** The wordmark in the logo pill: the Merchant logo by default, the Driver logo on Riders. */
   logo?: string
 }
@@ -34,7 +35,7 @@ interface SiteHeaderProps {
 const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree }
 
 /**
- * The revamp's header: logo, audience nav, log in and the primary CTA. It slides in on load, scrolls
+ * The revamp's header: logo, the site's tabs, More and the primary CTA. It slides in on load, scrolls
  * with the page until it is 12px from the top, then stays there with a shadow.
  *
  * Place it straight after the element above it: it takes no room in the flow and is drawn `offset`px
@@ -42,7 +43,7 @@ const START_FREE: HeaderCta = { label: "Start free", href: SITE_LINKS.startFree 
  * height: 68px on a 1440 screen, scaling with the screen width down to 48px
  * (as the reference scales its header).
  */
-export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, logo = moovaLogo }: SiteHeaderProps) {
+export function SiteHeader({ offset = 48, cta = START_FREE, logo = moovaLogo }: SiteHeaderProps) {
   const { pathname } = useLocation()
   const [headerRef, pinned] = usePinned<HTMLElement>(PIN_TOP_PX)
 
@@ -68,40 +69,35 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, lo
 
           <nav aria-label="Main" className="hidden rounded-full border-2 border-ink bg-white p-1.5 lg:block">
             <ul className="flex items-center">
-              {SITE_NAV.map((link) => {
-                const active = pathname === link.href
+              {SITE_NAV.map((item) => {
+                const active = isActive(item, pathname)
                 return (
-                  <li key={link.href}>
-                    <Link
-                      to={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "block rounded-full px-[clamp(12px,1.11vw,16px)] py-1.5 text-[clamp(15px,1.18vw,17px)] leading-6 font-medium",
-                        active ? "bg-action text-white" : "text-ink"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
+                  <li key={item.label}>
+                    {"links" in item ? (
+                      <NavDropdown menu={item} className={tabClass(active)} />
+                    ) : (
+                      <Link to={item.href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 )
               })}
             </ul>
           </nav>
 
-          {/* From lg the actions keep Home's width (Log in + Start free), so the nav stays put across pages */}
-          <div className="flex items-center justify-end gap-3 lg:min-w-[220px]">
-            {showLogin && (
-              <SmartLink
-                href={SITE_LINKS.login}
-                className="hidden h-10 items-center rounded-full px-4 text-[clamp(15px,1.18vw,17px)] font-medium text-brand-primary motion-press lg:inline-flex"
-              >
-                Log in
-              </SmartLink>
-            )}
+          <div className="flex items-center justify-end gap-3">
+            <div className="hidden lg:block">
+              <NavDropdown
+                menu={MORE_NAV}
+                align="right"
+                className="h-11 rounded-full border-2 border-ink bg-white px-[clamp(12px,1.39vw,20px)] text-[clamp(13px,1.18vw,17px)] font-semibold text-ink motion-press"
+              />
+            </div>
             <PillButton href={cta.href} size="md" className="hidden sm:inline-flex">
               {cta.label} <ArrowRight className="size-5" aria-hidden />
             </PillButton>
-            <MobileMenu pathname={pathname} cta={cta} showLogin={showLogin} />
+            <MobileMenu pathname={pathname} cta={cta} />
           </div>
         </div>
       </header>
@@ -109,7 +105,19 @@ export function SiteHeader({ offset = 48, cta = START_FREE, showLogin = true, lo
   )
 }
 
-function MobileMenu({ pathname, cta, showLogin }: { pathname: string; cta: HeaderCta; showLogin: boolean }) {
+/** Whether the page shown is this tab's page, or one of the pages in its list. */
+function isActive(item: NavLink | NavMenu, pathname: string) {
+  return "links" in item ? item.links.some((link) => link.href === pathname) : item.href === pathname
+}
+
+function tabClass(active: boolean) {
+  return cn(
+    "block rounded-full px-[clamp(9px,1.11vw,16px)] py-1.5 text-[clamp(13px,1.18vw,17px)] leading-6 font-medium",
+    active ? "bg-action text-white" : "text-ink"
+  )
+}
+
+function MobileMenu({ pathname, cta }: { pathname: string; cta: HeaderCta }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -124,21 +132,17 @@ function MobileMenu({ pathname, cta, showLogin }: { pathname: string; cta: Heade
         }
       />
       <DropdownMenuContent align="end" sideOffset={10} className="z-50 w-[calc(100vw-2.5rem)] max-w-72 p-2">
-        {SITE_NAV.map((link) => (
-          <DropdownMenuItem
-            key={link.href}
-            className={cn(
-              "cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium",
-              pathname === link.href ? "bg-surface-merchant font-semibold text-action" : "text-ink"
-            )}
-            render={<Link to={link.href}>{link.label}</Link>}
-          />
-        ))}
-        {showLogin && (
-          <DropdownMenuItem
-            className="cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium text-brand-primary"
-            render={<SmartLink href={SITE_LINKS.login}>Log in</SmartLink>}
-          />
+        {[...SITE_NAV, MORE_NAV].map((item) =>
+          "links" in item ? (
+            <DropdownMenuGroup key={item.label}>
+              <DropdownMenuLabel className="px-3 pt-3 pb-1 text-eyebrow font-bold text-ink-muted uppercase">{item.label}</DropdownMenuLabel>
+              {item.links.map((link) => (
+                <MobileLink key={link.label} link={link} pathname={pathname} />
+              ))}
+            </DropdownMenuGroup>
+          ) : (
+            <MobileLink key={item.label} link={item} pathname={pathname} />
+          )
         )}
         <DropdownMenuItem
           className="mt-2 justify-center rounded-full bg-action py-3 text-label font-semibold text-white sm:hidden"
@@ -146,5 +150,17 @@ function MobileMenu({ pathname, cta, showLogin }: { pathname: string; cta: Heade
         />
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+function MobileLink({ link, pathname }: { link: NavLink; pathname: string }) {
+  return (
+    <DropdownMenuItem
+      className={cn(
+        "cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium",
+        pathname === link.href ? "bg-surface-merchant font-semibold text-action" : "text-ink"
+      )}
+      render={<Link to={link.href}>{link.label}</Link>}
+    />
   )
 }
