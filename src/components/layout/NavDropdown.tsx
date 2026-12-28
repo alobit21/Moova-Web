@@ -12,6 +12,9 @@ interface NavDropdownProps {
   className?: string
 }
 
+const pillClass =
+  "block rounded-full border-2 border-ink bg-white px-5 py-[11px] text-label leading-none font-semibold whitespace-nowrap text-ink shadow-ink transition-[background-color,color,box-shadow] duration-150 hover:bg-action hover:text-white hover:shadow-ink-lg focus-visible:bg-action focus-visible:text-white focus-visible:shadow-ink-lg focus-visible:outline-none"
+
 /**
  * A header button that drops its pages as floating pills, one after another (the reference's nav
  * dropdowns). A mouse opens it by hovering; touch and the keyboard open it by pressing the button.
@@ -79,13 +82,22 @@ export function NavDropdown({ menu, align = "left", className }: NavDropdownProp
               !open && "-translate-y-3.5 scale-[0.92] opacity-0"
             )}
           >
-            <Link
-              to={link.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-full border-2 border-ink bg-white px-5 py-[11px] text-label leading-none font-semibold whitespace-nowrap text-ink shadow-ink transition-[background-color,color,box-shadow] duration-150 hover:bg-action hover:text-white hover:shadow-ink-lg focus-visible:bg-action focus-visible:text-white focus-visible:shadow-ink-lg focus-visible:outline-none"
-            >
-              {link.label}
-            </Link>
+            {"href" in link ? (
+              <Link to={link.href} onClick={() => setOpen(false)} className={pillClass}>
+                {link.label}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  link.onSelect()
+                }}
+                className={cn(pillClass, "cursor-pointer")}
+              >
+                {link.label}
+              </button>
+            )}
           </li>
         ))}
       </ul>

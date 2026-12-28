@@ -1,4 +1,5 @@
 import { getWhatsAppLink, WHATSAPP_LINK } from "@/api"
+import { openCookieSettings } from "@/lib/cookie-consent"
 
 /** The support line, as the footer shows it */
 const SUPPORT_PHONE = "tel:+255753156659"
@@ -23,6 +24,7 @@ export const SITE_LINKS: Record<
   | "shopLink"
   | "verified"
   | "faq"
+  | "cookiePolicy"
   | "joinAsRider"
   | "riderTeam"
   | "driverGooglePlay"
@@ -49,6 +51,8 @@ export const SITE_LINKS: Record<
   verified: "/customers#rate",
   /* The FAQ section of Home */
   faq: "/#faq",
+  /* "Cookies and website technologies" in the Terms */
+  cookiePolicy: "/terms-and-conditions#section-15",
   /* The Moova Driver app, for riders. "Join as rider" leads to the Riders page's closing card. */
   joinAsRider: "#rider-cta",
   riderTeam: undefined,
@@ -61,10 +65,16 @@ export interface NavLink {
   href: string
 }
 
+/** A menu item that does something on the page instead of leading to another. */
+export interface NavAction {
+  label: string
+  onSelect: () => void
+}
+
 /** A header tab that opens a list of pages instead of leading to one. */
 export interface NavMenu {
   label: string
-  links: NavLink[]
+  links: (NavLink | NavAction)[]
 }
 
 /** The header's tabs, in order. */
@@ -98,6 +108,7 @@ export const MORE_NAV: NavMenu = {
     { label: "Contact Us", href: "/company#contact" },
     { label: "Seller FAQ", href: "/sellers#seller-faqs" },
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    { label: "Cookie settings", onSelect: openCookieSettings },
   ],
 }
 

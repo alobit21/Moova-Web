@@ -17,6 +17,7 @@ export const pillButton = cva(
         secondary: "bg-white text-ink",
       },
       size: {
+        sm: "h-10 px-4 text-body-sm shadow-ink-sm",
         md: "h-12 px-5 text-label",
         lg: "h-14 px-8 text-[17px]",
       },

@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom"
 import AOS from "aos"
 import "aos/dist/aos.css"
 import { AppRoutes } from "@/app/router"
+import { CookieCard } from "@/components/cookies/CookieCard"
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { ScrollControls } from "@/components/layout/ScrollControls"
@@ -74,6 +75,7 @@ function App() {
       <AppRoutes />
       {!standalone && <SiteFooter />}
       {!standalone && <ScrollControls />}
+      {!standalone && <CookieCard />}
     </div>
   )
 }

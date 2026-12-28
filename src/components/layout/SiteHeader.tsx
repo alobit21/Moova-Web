@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { usePinned } from "@/hooks/usePinned"
-import { MORE_NAV, SITE_LINKS, SITE_NAV, type NavLink, type NavMenu } from "@/lib/site-links"
+import { MORE_NAV, SITE_LINKS, SITE_NAV, type NavAction, type NavLink, type NavMenu } from "@/lib/site-links"
 import { cn } from "@/lib/utils"
 import { NavDropdown } from "./NavDropdown"
 
@@ -107,7 +107,7 @@ export function SiteHeader({ offset = 48, cta = START_FREE, logo = moovaLogo }: 
 
 /** Whether the page shown is this tab's page, or one of the pages in its list. */
 function isActive(item: NavLink | NavMenu, pathname: string) {
-  return "links" in item ? item.links.some((link) => link.href === pathname) : item.href === pathname
+  return "links" in item ? item.links.some((link) => "href" in link && link.href === pathname) : item.href === pathname
 }
 
 function tabClass(active: boolean) {
@@ -153,11 +153,21 @@ function MobileMenu({ pathname, cta }: { pathname: string; cta: HeaderCta }) {
   )
 }
 
-function MobileLink({ link, pathname }: { link: NavLink; pathname: string }) {
+const mobileItemClass = "cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium"
+
+function MobileLink({ link, pathname }: { link: NavLink | NavAction; pathname: string }) {
+  if (!("href" in link)) {
+    return (
+      <DropdownMenuItem className={cn(mobileItemClass, "text-ink")} onClick={link.onSelect}>
+        {link.label}
+      </DropdownMenuItem>
+    )
+  }
+
   return (
     <DropdownMenuItem
       className={cn(
-        "cursor-pointer rounded-lg px-3 py-2.5 text-label font-medium",
+        mobileItemClass,
         pathname === link.href ? "bg-surface-merchant font-semibold text-action" : "text-ink"
       )}
       render={<Link to={link.href}>{link.label}</Link>}
