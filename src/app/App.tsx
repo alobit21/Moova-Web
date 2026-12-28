@@ -8,11 +8,11 @@ import { SiteHeader } from "@/components/layout/SiteHeader"
 import { ScrollControls } from "@/components/layout/ScrollControls"
 import { Loader } from "@/components/ui/loader"
 
-/** The default header sits 24px from the top of the page, as on Company. Like Sellers, it leaves out Log in: the legal pages open on blue. */
+/** The default header sits 24px from the top of the page, as on Company. */
 const PLAIN_HEADER_OFFSET_PX = 24
 
 /** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Customers. */
-const REVAMPED_PATHS = /^\/(sellers|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
+const REVAMPED_PATHS = /^\/(sellers|templates|stories|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
 
 /** How long a page has to draw before the page scrolls to the section a link asked for. */
 const SECTION_SCROLL_DELAY_MS = 100
@@ -70,7 +70,7 @@ function App() {
         subtext="Turn every first delivery into a reason for customers to come back."
       />
       {/* The review page is a page of its own (private link from a message): no site navigation around it */}
-      {!standalone && !ownHeader && <SiteHeader offset={PLAIN_HEADER_OFFSET_PX} showLogin={false} />}
+      {!standalone && !ownHeader && <SiteHeader offset={PLAIN_HEADER_OFFSET_PX} />}
       <AppRoutes />
       {!standalone && <SiteFooter />}
       {!standalone && <ScrollControls />}

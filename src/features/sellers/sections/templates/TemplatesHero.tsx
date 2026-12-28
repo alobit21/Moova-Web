@@ -4,10 +4,10 @@ import { PillButton } from "@/components/brand/PillButton"
 import { SITE_LINKS } from "@/lib/site-links"
 import { TEMPLATES_COLUMN } from "./layout"
 
-/** "A Moova Link template for every kind of shop.": the templates part opens with what is coming. */
+/** "A Moova Link template for every kind of shop.": the Trusted Templates page opens with what is coming. */
 export function TemplatesHero() {
   return (
-    <section aria-labelledby="templates-title" className="bg-cream py-20 md:py-[110px]">
+    <section aria-labelledby="templates-title" className="bg-cream pt-[136px] pb-20 md:pt-[180px] md:pb-[72px]">
       <div className={`${TEMPLATES_COLUMN} flex flex-col items-center text-center`}>
         <Reveal>
           <p className="inline-flex h-8 items-center gap-2 rounded-full border-2 border-ink bg-energy px-4 text-label-sm font-semibold text-white">
@@ -16,9 +16,9 @@ export function TemplatesHero() {
           </p>
         </Reveal>
         <Reveal delay={revealDelay(1)} className="mt-6">
-          <h2 id="templates-title" className="max-w-[860px] text-mobile-hero font-bold text-ink md:text-display-h1">
+          <h1 id="templates-title" className="max-w-[860px] text-mobile-hero font-bold text-ink md:text-display-h1">
             A Moova Link template for every kind of shop.
-          </h2>
+          </h1>
         </Reveal>
         <Reveal delay={revealDelay(2)}>
           <p className="mt-6 max-w-[820px] text-body text-ink-soft md:text-body-lg">

@@ -8,6 +8,8 @@ import { TermsPage } from "@/features/legal/pages/TermsPage"
 import { PrivacyPage } from "@/features/legal/pages/PrivacyPage"
 import { DeleteAccountPage } from "@/features/legal/pages/DeleteAccountPage"
 import { SellersPage } from "@/features/sellers/pages/SellersPage"
+import { TemplatesPage } from "@/features/sellers/pages/TemplatesPage"
+import { StoriesPage } from "@/features/stories/pages/StoriesPage"
 import { RidersPage } from "@/features/riders/pages/RidersPage"
 import { CustomersPage } from "@/features/customers/pages/CustomersPage"
 import { CompanyPage } from "@/features/company/pages/CompanyPage"
@@ -18,6 +20,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/sellers" element={<SellersPage />} />
+      <Route path="/templates" element={<TemplatesPage />} />
+      <Route path="/stories" element={<StoriesPage />} />
       <Route path="/riders" element={<RidersPage />} />
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/company" element={<CompanyPage />} />
