@@ -13,7 +13,7 @@ const ORDER = { badge: 0, headline: 1, line: 2, form: 3 } as const
 /** "We're here to help.": the message form, beside the ways to reach the team and a shortcut to tracking. */
 export function ContactHero() {
   return (
-    <section aria-labelledby="contact-title" className="bg-cream px-5 py-20 md:px-10 md:py-[110px] xl:px-20">
+    <section aria-labelledby="contact-title" className="bg-cream px-5 pt-12 pb-20 md:px-10 md:pt-14 md:pb-[110px] xl:px-20">
       <div className="mx-auto max-w-page">
         <Reveal delay={revealDelay(ORDER.badge)}>
           <p className="inline-flex h-8 items-center rounded-full border-2 border-ink bg-surface-merchant-strong px-4 text-label-sm font-semibold text-brand-primary">
@@ -21,9 +21,9 @@ export function ContactHero() {
           </p>
         </Reveal>
         <Reveal delay={revealDelay(ORDER.headline)} className="mt-5">
-          <h2 id="contact-title" className="text-mobile-hero font-bold text-ink md:text-display-h1">
+          <h1 id="contact-title" className="text-mobile-hero font-bold text-ink md:text-display-h1">
             We're here to help.
-          </h2>
+          </h1>
         </Reveal>
         <Reveal delay={revealDelay(ORDER.line)}>
           <p className="mt-5 max-w-[780px] text-body text-ink-soft md:text-body-lg">

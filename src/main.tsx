@@ -1,6 +1,6 @@
-import { initAnalytics } from "./lib/analytics"
+import { applyCookieChoice } from "./lib/cookie-consent"
 
-initAnalytics()
+applyCookieChoice()
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

@@ -6,7 +6,7 @@ import { StageWindow } from "@/components/layout/StageWindow"
 import { useFitScale } from "@/hooks/useFitScale"
 import { useScrollZoom } from "@/hooks/useScrollZoom"
 import { HeroScene } from "../components/HeroScene"
-import { TrackCard } from "../components/TrackCard"
+import { TrackCard } from "@/features/tracking/components/TrackCard"
 import { ROAD, SCENE_RIDER, SCENE_VIEWS, STAGE } from "../data/hero"
 
 /** From md (768px) the hero is the design's stage; below it the text reflows. */
@@ -24,21 +24,14 @@ const ORDER = { scene: 0, badge: 1, headline: 2, rest: 3 } as const
 /** The scene starts floating once its entrance has settled. */
 const SCENE_FLOAT_DELAY_MS = revealDelay(ORDER.scene) + 1200 + ORDER.scene * 80
 
-/** Where "Track a parcel" in the header and every Track link lead. */
-export const TRACK_CARD_ID = "track"
-
-interface CustomersHeroProps {
-  onTrack: (number: string) => void
-  initialNumber: string
-  searching: boolean
-  error: string | null
-}
+/** The target of links to the tracking card. */
+const TRACK_CARD_ID = "track"
 
 /**
  * The Customers hero. From md up it is the design's 1440 x 1000 stage, scaled down as a whole to fit
  * narrower screens; below md the text stacks over the road, with the scene in two parts under it.
  */
-export function CustomersHero({ onTrack, initialNumber, searching, error }: CustomersHeroProps) {
+export function CustomersHero({ onTrack }: { onTrack: (number: string) => void }) {
   const [sectionRef, fit] = useFitScale<HTMLElement>(STAGE.width, STAGE_FROM_PX)
   const headlineRef = useScrollZoom<HTMLDivElement>({ parallax: HERO_PARALLAX })
   const sceneRef = useScrollZoom<HTMLDivElement>({ parallax: HERO_PARALLAX })
@@ -89,9 +82,6 @@ export function CustomersHero({ onTrack, initialNumber, searching, error }: Cust
             <TrackCard
               id={TRACK_CARD_ID}
               onTrack={onTrack}
-              initialNumber={initialNumber}
-              searching={searching}
-              error={error}
               className="scroll-mt-[120px]"
             />
           </Reveal>

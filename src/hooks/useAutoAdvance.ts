@@ -6,11 +6,17 @@ import { useEffect, useRef, useState } from "react"
  * `setIndex` jumps to a state (its time starts over). With reduced motion it stays on the state shown.
  *
  * Fill: the bar that fills over the current state's time.
+ * Paused: holds the time from outside, e.g. while the card is off the screen.
  */
-export function useAutoAdvance(durationsMs: readonly number[]) {
+export function useAutoAdvance(durationsMs: readonly number[], { paused = false }: { paused?: boolean } = {}) {
   const [index, setIndex] = useState(0)
   const fillRef = useRef<HTMLSpanElement>(null)
   const heldRef = useRef(false)
+  const pausedRef = useRef(paused)
+
+  useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -21,7 +27,7 @@ export function useAutoAdvance(durationsMs: readonly number[]) {
     let frame = requestAnimationFrame(function tick(now) {
       const delta = now - last
       last = now
-      if (!heldRef.current) elapsed += delta
+      if (!heldRef.current && !pausedRef.current) elapsed += delta
 
       const progress = Math.min(1, elapsed / duration)
       if (fillRef.current) fillRef.current.style.width = `${progress * 100}%`

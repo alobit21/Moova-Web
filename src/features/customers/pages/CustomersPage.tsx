@@ -1,54 +1,40 @@
-import { useEffect } from "react"
 import { Phone } from "lucide-react"
-import { useSearchParams } from "react-router-dom"
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom"
 import { SEO } from "@/components/seo/SEO"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { FaqSection } from "@/components/sections/FaqSection"
+import { TRACKING_NUMBER_PARAM, trackingPath } from "@/features/tracking/lib/tracking-link"
 import { SITE_LINKS } from "@/lib/site-links"
 import { BUYER_FAQS } from "../data/content"
-import { useParcelTracking } from "../hooks/useParcelTracking"
-import { TRACKING_NUMBER_PARAM } from "../lib/parcel"
-import { CustomersHero, TRACK_CARD_ID } from "../sections/CustomersHero"
+import { CustomersHero } from "../sections/CustomersHero"
 import { CustomersCompare } from "../sections/CustomersCompare"
 import { CustomersInvite } from "../sections/CustomersInvite"
 import { CustomersPerks } from "../sections/CustomersPerks"
 import { CustomersRate } from "../sections/CustomersRate"
 import { CustomersSteps } from "../sections/CustomersSteps"
-import { CustomersTracking } from "../sections/CustomersTracking"
 
 /** The Customers page has no announcement bar: its header sits 26px from the top of the page. */
 const HEADER_OFFSET_PX = 26
 
-/**
- * Customers: for buyers tracking a parcel. The number to track lives in the address
- * (?orderNumber=MOV-…), so tracking links and the browser's back button work.
- */
+/** Customers: for buyers. A number entered in the hero is tracked on the Tracking page. */
 export function CustomersPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const number = searchParams.get(TRACKING_NUMBER_PARAM) ?? ""
-  const { parcel, searching, error, track } = useParcelTracking()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const number = searchParams.get(TRACKING_NUMBER_PARAM)
 
-  useEffect(() => {
-    if (number) track(number)
-  }, [number, track])
-
-  function handleTrack(next: string) {
-    // The same number again: track it afresh, as the address does not change
-    if (next === number) track(next)
-    else setSearchParams({ [TRACKING_NUMBER_PARAM]: next })
-  }
+  // Links shared while this page did the tracking itself
+  if (number) return <Navigate to={trackingPath(number)} replace />
 
   return (
     <>
       <SEO
-        title={number ? `Moova | Track ${number}` : "Moova | Track your parcel"}
+        title="Moova | For online buyers"
         description="Enter the MOV- number from your SMS and follow your parcel to your door."
       />
       {/* A direct child of the page, so it stays pinned all the way down */}
-      <SiteHeader offset={HEADER_OFFSET_PX} cta={{ label: "Track a parcel", href: `#${TRACK_CARD_ID}` }} />
-      <CustomersHero onTrack={handleTrack} initialNumber={number} searching={searching} error={error} />
+      <SiteHeader offset={HEADER_OFFSET_PX} cta={{ label: "Track a parcel", href: SITE_LINKS.track }} />
+      <CustomersHero onTrack={(next) => navigate(trackingPath(next))} />
       <main>
-        {parcel && <CustomersTracking parcel={parcel} />}
         <CustomersSteps />
         <CustomersCompare />
         <CustomersPerks />

@@ -12,7 +12,6 @@ import { SellersHero } from "../sections/SellersHero"
 import { SellersMoovaLink } from "../sections/SellersMoovaLink"
 import { SellersMoreTools } from "../sections/SellersMoreTools"
 import { SellersSteps } from "../sections/SellersSteps"
-import { TemplatesBlock } from "../sections/templates/TemplatesBlock"
 
 /** The audience pages draw their header 25px under the announcement bar (Home leaves 48px). */
 const HEADER_OFFSET_PX = 25
@@ -23,7 +22,7 @@ export function SellersPage() {
       <SEO title="Moova | Sellers" />
       <AnnouncementBar />
       {/* A direct child of the page, so it stays pinned all the way down */}
-      <SiteHeader offset={HEADER_OFFSET_PX} cta={{ label: "Get the app", href: SITE_LINKS.getApp }} showLogin={false} />
+      <SiteHeader offset={HEADER_OFFSET_PX} cta={{ label: "Get the app", href: SITE_LINKS.getApp }} />
       <SellersHero />
       <main>
         <FeatureChips tone="ink" />
@@ -47,7 +46,6 @@ export function SellersPage() {
           items={SELLER_FAQS}
           contact={{ label: "Contact our team", href: SITE_LINKS.contact }}
         />
-        <TemplatesBlock />
       </main>
     </>
   )

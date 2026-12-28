@@ -50,3 +50,27 @@ export const SMS_MESSAGES = {
     iconTone: "bg-trust text-white",
   },
 } satisfies Record<string, SmsMessage>
+
+/** The same updates in Kiswahili. */
+export const SMS_MESSAGES_SW = {
+  created: {
+    ...SMS_MESSAGES.created,
+    title: "Oda imetengenezwa",
+    text: "Tumepokea oda yako kutoka Mwanga_Shop. Gharama ya usafirishaji: TZS 3,000.",
+  },
+  assigned: {
+    ...SMS_MESSAGES.assigned,
+    title: "Dereva amechaguliwa",
+    text: "Habari njema! Salvatory Y. atafikisha oda yako. Pikipiki: MC 124.",
+  },
+  pickedUp: {
+    ...SMS_MESSAGES.pickedUp,
+    title: "Bidhaa imechukuliwa",
+    text: "Oda yako imechukuliwa na sasa iko njiani kuja kwako. Fuatilia: moovaafrika.com",
+  },
+  delivered: {
+    ...SMS_MESSAGES.delivered,
+    title: "Imefika",
+    text: "Oda yako imefikishwa Goba Njia Nne. Asante kwa kununua kutoka Mwanga_Shop!",
+  },
+} satisfies Record<string, SmsMessage>

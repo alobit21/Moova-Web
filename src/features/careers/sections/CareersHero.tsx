@@ -16,7 +16,7 @@ interface CareersHeroProps {
 /** "Help us build trust into African commerce.": Careers opens with the invitation, beside the people Moova works for. */
 export function CareersHero({ rolesId, applyId }: CareersHeroProps) {
   return (
-    <section aria-labelledby="careers-title" className="overflow-hidden bg-cream px-5 py-20 md:px-10 md:py-[110px] xl:px-20">
+    <section aria-labelledby="careers-title" className="overflow-hidden bg-cream px-5 pt-12 pb-20 md:px-10 md:pt-14 md:pb-[110px] xl:px-20">
       <div className="mx-auto grid max-w-page items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:gap-10">
         <div className="max-w-[660px]">
           <Reveal delay={revealDelay(ORDER.badge)}>
@@ -27,9 +27,9 @@ export function CareersHero({ rolesId, applyId }: CareersHeroProps) {
           </Reveal>
 
           <Reveal delay={revealDelay(ORDER.headline)} className="mt-6">
-            <h2 id="careers-title" className="text-mobile-hero font-bold text-ink md:text-display-h1 design:text-display-hero">
+            <h1 id="careers-title" className="text-mobile-hero font-bold text-ink md:text-display-h1 design:text-display-hero">
               Help us build trust into African commerce.
-            </h2>
+            </h1>
           </Reveal>
 
           <Reveal delay={revealDelay(ORDER.line)}>
