@@ -33,7 +33,7 @@ export const SITE_LINKS: Record<
   getQuote: getWhatsAppLink("Hi Moova, I'd like a delivery quote."),
   claimOffer: getWhatsAppLink("Hi Moova, I'd like to claim the beta offer with code WELCOME1."),
   notifyTemplates: getWhatsAppLink("Hi Moova, notify me when Moova Link templates launch."),
-  track: "/customers#track",
+  track: "/tracking",
   support: SUPPORT_PHONE,
   getApp: undefined,
   googlePlay: undefined,
@@ -80,8 +80,7 @@ export const SITE_NAV: (NavLink | NavMenu)[] = [
   },
   { label: "Riders", href: "/riders" },
   { label: "Customers", href: "/customers" },
-  /* The tracking card on Customers */
-  { label: "Tracking", href: "/customers#track" },
+  { label: "Tracking", href: "/tracking" },
   {
     label: "Company",
     links: [

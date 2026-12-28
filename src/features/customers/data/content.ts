@@ -2,7 +2,6 @@ import { MessageSquare, Star, UsersRound, Check, type LucideIcon } from "lucide-
 import buyerRateDelivery from "@/assets/images/moova pngs/Buyer rate delivery.png"
 import buyerReviewThanks from "@/assets/images/moova pngs/Buyer review thanks.png"
 import type { Faq } from "@/components/sections/FaqSection"
-import type { ParcelView } from "../lib/parcel-view"
 import { EXAMPLE_NUMBER } from "@/components/brand/sms-messages"
 
 /** A step of "Your parcel, every step of the way.". */
@@ -40,22 +39,6 @@ export const TRACK_STEPS: TrackStep[] = [
     pill: "Call your rider any time",
   },
 ]
-
-/** The design's example parcel on step 3, as the live tracking card shows a real one. */
-export const EXAMPLE_PARCEL: ParcelView = {
-  number: EXAMPLE_NUMBER,
-  status: { label: "On the way · ~12 min", tone: "active" },
-  from: "Mwanga_Shop, Kariakoo",
-  to: "Goba Njia Nne",
-  timeline: [
-    { title: "Order created", detail: "09:30 · Mwanga_Shop", state: "done" },
-    { title: "Driver assigned", detail: "09:34 · Salvatory Y. · MC 124", state: "done" },
-    { title: "Picked up", detail: "09:52 · Kariakoo", state: "done" },
-    { title: "On the way", detail: "Arriving in ~12 min", state: "current" },
-    { title: "Delivered", detail: "Goba Njia Nne", state: "next" },
-  ],
-  rider: { name: "Salvatory Y.", detail: "Boda · MC 124 · ★ 4.9" },
-}
 
 /** The chat on "Without Moova": time, message, and how far it got. */
 export const SILENT_CHAT = [

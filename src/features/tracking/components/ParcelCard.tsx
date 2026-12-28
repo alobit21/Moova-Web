@@ -4,7 +4,7 @@ import type { ParcelView, StatusTone, TimelineState } from "../lib/parcel-view"
 
 const STATUS_TONE: Record<StatusTone, string> = {
   active: "bg-energy text-white",
-  done: "bg-trust text-white",
+  done: "bg-surface-buyer text-trust-strong",
   stopped: "bg-surface-muted text-ink-soft",
 }
 
@@ -33,14 +33,14 @@ export function ParcelCard({ parcel, example = false, className }: ParcelCardPro
         className
       )}
     >
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-4">
         <div>
           <p className="text-[12px] leading-4 font-medium text-ink-muted">Tracking number</p>
-          <p className="mt-1 text-[22px] leading-7 font-semibold text-ink">{parcel.number}</p>
+          <p className="mt-1 text-[22px] leading-7 font-semibold whitespace-nowrap text-ink">{parcel.number}</p>
         </div>
         <p
           className={cn(
-            "mt-3.5 inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border-2 border-ink px-2.5 text-[12px] font-semibold whitespace-nowrap",
+            "mt-2 inline-flex sm:mt-3.5 h-[22px] shrink-0 items-center gap-1.5 rounded-full border-2 border-ink px-2.5 text-[12px] font-semibold whitespace-nowrap",
             STATUS_TONE[parcel.status.tone]
           )}
         >

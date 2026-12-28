@@ -3,9 +3,6 @@
  * WebSocket updates). The parsing rules come from the previous tracking page.
  */
 
-/** The query parameter a tracking link carries its number in (?orderNumber=MOV-…), as the old page used. */
-export const TRACKING_NUMBER_PARAM = "orderNumber"
-
 export type LatLng = [number, number]
 
 /** The five moments of a delivery, in order, as the tracking card lists them. */

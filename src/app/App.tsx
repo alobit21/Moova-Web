@@ -11,7 +11,7 @@ import { Loader } from "@/components/ui/loader"
 /** The default header sits 24px from the top of the page, as on Company. */
 const PLAIN_HEADER_OFFSET_PX = 24
 
-/** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Customers. */
+/** Pages that draw their own header (the revamp pages), and the old tracking addresses that lead to Tracking. */
 const REVAMPED_PATHS = /^\/(sellers|templates|stories|riders|customers|company|track(ing)?(\/[^/]+)?)?\/?$/
 
 /** How long a page has to draw before the page scrolls to the section a link asked for. */
